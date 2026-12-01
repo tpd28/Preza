@@ -564,6 +564,14 @@ table.rk td:nth-child(3){color:var(--green);font-weight:600}
 .kpi i.u{animation-name:pulseb}
 @keyframes pulseb{0%,100%{transform:scale(1);box-shadow:0 0 0 0 rgba(20,99,255,.35)}50%{transform:scale(1.12);box-shadow:0 0 0 8px rgba(20,99,255,0)}}
 @media(max-width:600px){.xl{grid-template-columns:minmax(0,1fr)}.xar{transform:rotate(90deg)}}
+/* слайд «Цінність проєкту»: іскри поверх затемнення, текст ліворуч, будинки праворуч відкриті */
+.scene .dust{z-index:1;pointer-events:none}
+.scene .ruin{z-index:1}
+.scene::after{z-index:0}
+.scene .sc-in{z-index:2}
+.scene .glass{background:rgba(11,16,32,.35);-webkit-backdrop-filter:none;backdrop-filter:none;border-color:rgba(255,255,255,.22)}
+.scene .glass.bl2{background:rgba(20,99,255,.5);border-color:rgba(130,175,255,.6)}
+@media(min-width:901px){.scene .sc-in{margin-left:0;max-width:68%;gap:12px}.scene .g2e{grid-template-columns:minmax(0,1fr) minmax(0,.85fr)}.scene .sc-in h2{font-size:clamp(26px,2.7vw,40px)!important;max-width:26ch!important}.scene .sc-in .big{font-size:16px;line-height:1.5}.scene .glass{padding:18px 20px}.scene .glass p{font-size:15px;line-height:1.5}}
 </style>
 </head>
 <body>
@@ -610,7 +618,7 @@ table.rk td:nth-child(3){color:var(--green);font-weight:600}
   <p class="big rise" style="--i:2;max-width:70ch;color:rgba(255,255,255,.88)">Обстріл може призвести до поранення, втрати близьких, пошкодження або руйнування житла. У цей момент людина опиняється в складних обставинах і потребує не лише матеріальної допомоги, а й чіткого розуміння, куди звертатися, що вона може отримати та що для цього потрібно.</p>
   <div class="g2e" style="margin-top:8px">
    <div class="glass rise" style="--i:3"><h3>Мета проєкту</h3><p style="margin:0">Спростити шлях до отримання міської допомоги, об'єднавши різні види підтримки в зрозумілий процес, який допомагає людині визначити доступну їй допомогу та подати заяву без необхідності самостійно розбиратися в різних порядках і процедурах.</p></div>
-   <div class="glass bl2 rise quote" style="--i:4">Місто має спрощувати шлях до допомоги, а не змушувати людей шукати його самостійно.</div>
+   <div class="glass bl2 rise" style="--i:4"><h3>Чому це потрібно</h3><p style="margin:0">Після обстрілу людині потрібна допомога, а не пошук порядків. Кожен день з’ясувань — це відкладена підтримка, на яку вона вже має право.</p></div>
   </div>
  </div>
 </section>
@@ -1106,11 +1114,24 @@ if(cv&&!RM){
   let sd=7;const rnd=()=>(sd=sd*16807%2147483647)/2147483647;
   for(let i=0;i<140;i++)P.push({x:rnd(),y:rnd(),r:rnd()*2.2+.4,v:rnd()*.0006+.0002,a:rnd()*.5+.15});
   const smoke=[0,1,2,3,4].map(i=>({x:.5+i*.12,y:.75,r:.18+rnd()*.12,v:.00015+rnd()*.0002}));
+  /* іскри вогнища: здіймаються від руїн, мерехтять і згасають */
+  const sparkCol=[[255,196,80],[255,140,40],[255,96,30],[235,58,36]];
+  const mkSpark=s=>{s.x=.45+rnd()*.55;s.y=.8+rnd()*.22;s.r=rnd()*2.2+1.3;s.v=rnd()*.0028+.0012;s.w=rnd()*6.28;s.ws=rnd()*.06+.02;s.dx=(rnd()-.35)*.0009;s.life=1;s.dec=rnd()*.006+.003;s.c=sparkCol[Math.floor(rnd()*sparkCol.length)];return s};
+  const sparks=[];for(let i=0;i<120;i++){const s=mkSpark({});s.life=rnd();s.y=.25+rnd()*.75;sparks.push(s)}
+  const fires=[.62,.74,.86,.95].map(x=>({x,ph:rnd()*6.28,sp:rnd()*.04+.03}));
   const tick=()=>{
     if(slides[cur]&&slides[cur].contains(cv)){
       cx.clearRect(0,0,W,H);
       smoke.forEach(m=>{m.y-=m.v;m.x+=m.v*.4;if(m.y<-.2){m.y=.85;m.x=.45+rnd()*.5}const g=cx.createRadialGradient(m.x*W,m.y*H,0,m.x*W,m.y*H,m.r*W);g.addColorStop(0,'rgba(120,130,150,.16)');g.addColorStop(1,'rgba(120,130,150,0)');cx.fillStyle=g;cx.fillRect(0,0,W,H)});
-      P.forEach(p=>{p.y-=p.v;p.x+=p.v*.5;if(p.y<0){p.y=1;p.x=rnd()}cx.fillStyle='rgba(255,210,160,'+p.a+')';cx.beginPath();cx.arc(p.x*W,p.y*H,p.r,0,7);cx.fill()});
+      P.forEach(p=>{p.y-=p.v;p.x+=p.v*.5;if(p.y<0){p.y=1;p.x=rnd()}cx.fillStyle='rgba(200,205,215,'+(p.a*.6)+')';cx.beginPath();cx.arc(p.x*W,p.y*H,p.r,0,7);cx.fill()});
+      cx.save();cx.globalCompositeOperation='lighter';
+      fires.forEach(f=>{f.ph+=f.sp;const fa=.22+.1*Math.sin(f.ph)+.05*Math.sin(f.ph*2.7),fx=f.x*W,fy=H*1.02,fr=Math.max(W,H)*.22;const fg=cx.createRadialGradient(fx,fy,0,fx,fy,fr);fg.addColorStop(0,'rgba(255,110,30,'+fa+')');fg.addColorStop(.45,'rgba(220,50,20,'+(fa*.45)+')');fg.addColorStop(1,'rgba(200,40,20,0)');cx.fillStyle=fg;cx.fillRect(fx-fr,fy-fr,fr*2,fr*2)});
+      sparks.forEach(s=>{s.w+=s.ws;s.y-=s.v;s.x+=s.dx+Math.sin(s.w)*.0006;s.life-=s.dec;if(s.life<=0||s.y<0)mkSpark(s);
+        const fl=.65+.35*Math.sin(s.w*3),a=Math.max(0,s.life)*fl,px=s.x*W,py=s.y*H,rr=s.r*(.6+.4*s.life),[r,g,b]=s.c;
+        const gl=cx.createRadialGradient(px,py,0,px,py,rr*5);gl.addColorStop(0,'rgba('+r+','+g+','+b+','+Math.min(1,a*.95)+')');gl.addColorStop(1,'rgba('+r+','+g+','+b+',0)');
+        cx.fillStyle=gl;cx.beginPath();cx.arc(px,py,rr*5,0,7);cx.fill();
+        cx.fillStyle='rgba(255,'+Math.min(255,g+70)+','+Math.min(255,b+60)+','+a+')';cx.beginPath();cx.arc(px,py,rr,0,7);cx.fill()});
+      cx.restore();
     }
     requestAnimationFrame(tick);
   };
