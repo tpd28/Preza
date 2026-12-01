@@ -1,0 +1,1156 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Допомога постраждалим від обстрілів</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE захист технічних вимог: впевнено, яскраво, як сторінки категорій порталу
+   IDEA кожен слайд побудований як сторінка Порталу послуг: синя шапка з великою ілюстрацією, під нею білі картки на світлому тлі
+   PICTURE велика біло-блакитна ілюстрація в кожній шапці; на модулях працюють живі макети кабінету
+   COLOUR фірмовий синій порталу на шапках і розділах, світле тло кабінету, білі картки, жовтий лише як іскра на ілюстраціях
+   TYPE Manrope 800 для заголовків, Manrope для тексту
+   LAYOUT шапка на всю ширину, нижче текст ліворуч і макет праворуч; на телефоні все в один стовпчик */
+:root{color-scheme:light dark;
+--bg:light-dark(#eef3fb,#0b1222);--card:light-dark(#ffffff,#16203a);--soft:light-dark(#f4f7fc,#1b2747);
+--ink:light-dark(#0f1729,#eef2fb);--muted:light-dark(#4f5a73,#a9b3cb);--line:light-dark(#dfe6f2,#2a3656);
+--blue:#1463ff;--blue2:light-dark(#0b4fd6,#6a9dff);--bluesoft:light-dark(#e6efff,#1b2c58);--navy:#0a3fb8;
+--green:light-dark(#0e7d52,#45cd90);--greensoft:light-dark(#dff5ea,#123a2a);
+--red:light-dark(#cc3236,#ff8083);--redsoft:light-dark(#fde8e8,#3d1d22);
+--amber:light-dark(#9a5a06,#f4b65a);--ambersoft:light-dark(#fff1d6,#3a2c12)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,-apple-system,"Segoe UI",sans-serif;overflow:hidden}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,label:focus-within{outline:3px solid color-mix(in srgb,var(--blue) 55%,transparent);outline-offset:2px}
+.top{height:60px;display:flex;align-items:center;gap:14px;padding:0 max(3vw,16px);background:var(--card);border-bottom:1px solid var(--line);position:relative;z-index:5}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:13px;line-height:1.05;color:var(--blue2);flex:none}
+.logo svg{width:34px;height:34px}
+.logo small{display:block;font-weight:600;font-size:10px;color:var(--muted)}
+.ttl{flex:1;font-weight:600;color:var(--muted);font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nav{display:flex;align-items:center;gap:8px;flex:none}
+.cnt{font-variant-numeric:tabular-nums;font-weight:700;font-size:14px;min-width:58px;text-align:center}
+.ib{width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);display:grid;place-items:center}
+.ib.p{background:var(--blue);border-color:var(--blue);color:#fff}
+.ib svg{width:20px;height:20px}
+.pill{height:44px;padding:0 16px;border-radius:12px;border:1px solid var(--line);background:var(--card);font-weight:700;font-size:14px}
+.prog{position:absolute;left:0;bottom:-1px;height:3px;background:var(--blue);transition:width .4s}
+.deck{height:calc(100% - 60px);display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;scroll-behavior:smooth}
+.deck::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;scroll-snap-align:start;overflow-y:auto;display:flex;flex-direction:column}
+.in{width:100%;max-width:1240px;margin:0 auto}
+.band{background:linear-gradient(120deg,#1463ff 0%,#0d55ec 55%,#0a3fb8 100%);color:#fff;padding:clamp(20px,3vw,36px) max(5vw,16px);position:relative;overflow:hidden;flex:none}
+.band::before{content:"";position:absolute;right:-80px;top:-120px;width:420px;height:420px;border-radius:50%;background:rgba(255,255,255,.07)}
+.band::after{content:"";position:absolute;right:220px;bottom:-160px;width:300px;height:300px;border-radius:50%;background:rgba(255,255,255,.05)}
+.bh{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:center;position:relative;z-index:1}
+.ill{width:clamp(110px,14vw,180px);height:auto;aspect-ratio:8/7;filter:drop-shadow(0 14px 22px rgba(3,24,80,.35))}
+.on .ill{animation:bob 1s cubic-bezier(.2,.7,.2,1) both}
+@keyframes bob{from{opacity:0;transform:translateY(24px) scale(.9)}to{opacity:1;transform:none}}
+.lab{display:inline-block;font-size:13px;font-weight:700;color:#fff;background:rgba(255,255,255,.17);padding:5px 12px;border-radius:99px;margin-bottom:12px}
+.band h2{margin:0}
+.band .sub{margin:10px 0 0;color:rgba(255,255,255,.9);font-size:clamp(16px,1.4vw,18px);max-width:70ch}
+.body{flex:1;padding:clamp(18px,2.6vw,32px) max(5vw,16px) 32px}
+h1,h2{font-weight:800;letter-spacing:-.02em;line-height:1.05;text-wrap:balance;margin:0 0 16px}
+h1{font-size:clamp(34px,5vw,62px)}
+h2{font-size:clamp(26px,3.2vw,42px)}
+h3{font-size:19px;line-height:1.25;margin:0 0 8px;font-weight:800}
+p{margin:0 0 12px}
+.big{font-size:clamp(17px,1.45vw,19px);line-height:1.55}
+.mut{color:var(--muted)}
+.sm{font-size:14px}
+.g2{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(18px,2.6vw,40px);align-items:start}
+.g2e{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px}
+.box{background:var(--card);border-radius:20px;padding:22px;box-shadow:0 1px 2px rgba(15,23,41,.05)}
+.box.bl{background:var(--blue);color:#fff}
+.box.bl .mut{color:rgba(255,255,255,.88)}
+.ico{width:48px;height:48px;border-radius:14px;background:var(--bluesoft);color:var(--blue2);display:grid;place-items:center;margin-bottom:14px}
+.ico svg{width:26px;height:26px}
+ul.dl{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+ul.dl li{position:relative;padding-left:28px}
+ul.dl li::before{content:"";position:absolute;left:3px;top:.42em;width:14px;height:14px;border-radius:50%;background:var(--blue);box-shadow:inset 0 0 0 4px var(--bluesoft)}
+.on .rise{animation:rise .55s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i,0)*70ms + 120ms)}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.st{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;padding:3px 10px;border-radius:99px;white-space:nowrap}
+.st.g{background:var(--greensoft);color:var(--green)}.st.b{background:var(--bluesoft);color:var(--blue2)}.st.a{background:var(--ambersoft);color:var(--amber)}.st.r{background:var(--redsoft);color:var(--red)}
+/* full blue slides */
+.full{justify-content:safe center!important;background:linear-gradient(125deg,#1463ff 0%,#0d55ec 50%,#0a3fb8 100%);color:#fff;position:relative;overflow:hidden;justify-content:center}
+.full .in{padding:clamp(24px,4vw,56px) max(5vw,16px);position:relative;z-index:1}
+.full .sub{color:rgba(255,255,255,.9);font-size:clamp(17px,1.6vw,21px);max-width:60ch}
+.full::before{content:"";position:absolute;right:-12vw;top:-18vw;width:56vw;height:56vw;border-radius:50%;background:rgba(255,255,255,.06)}
+.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:32px;align-items:center}
+.hero .art{width:100%;max-width:520px;justify-self:end;filter:drop-shadow(0 24px 30px rgba(3,24,80,.35))}
+.on .art{animation:bob 1.1s .1s cubic-bezier(.2,.7,.2,1) both}
+.city{position:absolute;left:0;right:0;bottom:0;height:28%;opacity:.12;pointer-events:none}
+.num-big{font-size:clamp(120px,18vw,240px);font-weight:800;line-height:.8;letter-spacing:-.05em;color:rgba(255,255,255,.16);margin-bottom:6px}
+.fbtn{display:inline-flex;align-items:center;gap:8px;height:48px;padding:0 20px;border-radius:14px;background:#fff;color:#0b4fd6;border:0;font-weight:800;font-size:15px;margin-top:10px}
+/* directions */
+.dcard{text-align:left;border:0;background:var(--card);border-radius:24px;padding:26px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:center;transition:transform .2s,box-shadow .2s;box-shadow:0 1px 2px rgba(15,23,41,.06)}
+.dcard:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(20,99,255,.16)}
+.dcard{min-height:clamp(240px,42vh,420px)}
+.dcard svg{width:clamp(140px,16vw,220px);height:auto;aspect-ratio:8/7}
+.dcard .go{display:inline-block;margin-top:8px;font-weight:800;color:var(--blue2);font-size:15px}
+/* amounts */
+.amts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:14px}
+.amt{background:var(--card);border-radius:20px;padding:20px;display:flex;flex-direction:column;gap:10px}
+.amt b{font-size:clamp(28px,2.8vw,38px);font-weight:800;color:var(--blue2);letter-spacing:-.02em;line-height:1;white-space:nowrap}
+.amt b small{font-size:16px;font-weight:700}
+.amt span{font-size:15px;font-weight:600}
+/* nums */
+.nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:14px}
+.num{background:var(--blue);color:#fff;border-radius:20px;padding:20px}
+.num b{display:block;font-size:clamp(34px,3.6vw,50px);font-weight:800;letter-spacing:-.02em;line-height:1;font-variant-numeric:tabular-nums;white-space:nowrap}
+.num span{display:block;font-size:14px;color:rgba(255,255,255,.9);margin-top:8px}
+/* segmented */
+.seg{display:inline-flex;background:var(--soft);border-radius:14px;padding:4px;gap:4px;margin-bottom:16px}
+.seg button{border:0;background:transparent;height:40px;padding:0 18px;border-radius:10px;font-weight:700;font-size:14px;color:var(--muted)}
+.seg button[aria-pressed=true]{background:var(--blue);color:#fff}
+/* mock */
+.mock{background:var(--soft);border-radius:22px;overflow:hidden;box-shadow:0 18px 40px rgba(10,63,184,.14);border:1px solid var(--line)}
+.mbar{height:46px;background:var(--card);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:10px;padding:0 16px;font-size:13px;font-weight:700}
+.mbar svg{width:24px;height:24px}
+.mbar .sp{flex:1}
+.av{width:30px;height:30px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font-size:12px;font-weight:800;flex:none}
+.mbody{padding:14px;display:grid;gap:12px}
+.mside{display:grid;grid-template-columns:160px minmax(0,1fr);gap:12px;align-items:start}
+.menu{background:var(--card);border-radius:14px;padding:8px;font-size:13px;display:grid;gap:2px}
+.menu span{padding:7px 10px;border-radius:8px;color:var(--muted)}
+.menu span.act{background:var(--bluesoft);color:var(--blue2);font-weight:700}
+.mcard{background:var(--card);border-radius:16px;padding:14px 16px}
+.kids{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.kid{border:1px solid var(--line);background:var(--card);border-radius:12px;padding:8px 14px;display:flex;align-items:center;gap:10px;min-height:44px;font-weight:700;font-size:14px}
+.kid[aria-pressed=true]{border-color:var(--blue);background:var(--bluesoft)}
+.kid small{display:block;font-weight:500;color:var(--muted);font-size:12px;line-height:1.2}
+.tabs{display:flex;gap:2px;overflow-x:auto;border-bottom:1px solid var(--line);margin:10px -16px 12px;padding:0 12px;scrollbar-width:none}
+.tabs button{border:0;background:none;padding:10px 9px 12px;font-weight:700;font-size:13px;color:var(--muted);border-bottom:2px solid transparent;white-space:nowrap;min-height:44px}
+.tabs button[aria-selected=true]{color:var(--blue2);border-color:var(--blue)}
+.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));gap:10px}
+.kv div{background:var(--soft);border-radius:12px;padding:10px 12px;font-size:13px;color:var(--muted)}
+.kv div b{display:block;font-size:15px;color:var(--ink)}
+.line{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--line);font-size:14px;flex-wrap:wrap}
+.line:first-child{border-top:0}
+.bt{height:40px;padding:0 16px;border-radius:10px;border:0;background:var(--blue);color:#fff;font-weight:700;font-size:13px}
+.bt.o{background:transparent;border:1px solid var(--blue);color:var(--blue2)}
+.src{font-size:12px;color:var(--muted)}
+.note{font-size:13px;color:var(--muted);margin-top:10px}
+.opts{display:grid;gap:8px}
+.opt{display:flex;gap:12px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:11px 14px;cursor:pointer;font-size:14px}
+.opt input{width:20px;height:20px;margin:1px 0 0;accent-color:var(--blue);flex:none}
+.opt.ch{border-color:var(--blue);background:var(--bluesoft)}
+.sev{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
+.sev button{border:1px solid var(--line);background:var(--card);border-radius:8px;height:34px;padding:0 10px;font-size:12px;font-weight:700}
+.sev button[aria-pressed=true]{border-color:var(--blue);color:var(--blue2)}
+.apps{display:grid;gap:10px}
+.app{background:var(--card);border-radius:14px;padding:12px 14px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:center;border-left:4px solid var(--blue)}
+.app.wait{border-left-color:#e3a23a}
+.app b{font-size:14px;line-height:1.3}
+.app .amt2{font-weight:800;white-space:nowrap;font-size:14px}
+.app .src{grid-column:1/-1}
+.on .app{animation:pop .4s both;animation-delay:calc(var(--i)*90ms)}
+@keyframes pop{from{opacity:0;transform:translateX(16px)}to{opacity:1;transform:none}}
+.sw{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:600;cursor:pointer;min-height:44px}
+.sw input{width:20px;height:20px;accent-color:#e3a23a}
+.empty{border:1.5px dashed var(--line);border-radius:14px;padding:20px;text-align:center;color:var(--muted);font-size:14px}
+.steps{display:flex;gap:6px;flex-wrap:wrap}
+.steps span{font-size:12px;font-weight:700;padding:6px 10px;border-radius:99px;background:var(--card);color:var(--muted);border:1px solid var(--line)}
+.steps span.d{background:var(--blue);color:#fff;border-color:var(--blue)}
+.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.fld{background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:12px;color:var(--muted)}
+.fld b{display:block;color:var(--ink);font-size:14px}
+.chk{display:flex;gap:8px;align-items:center;font-size:14px;font-weight:600;padding:6px 0}
+.chk i{width:20px;height:20px;border-radius:6px;background:var(--blue);display:grid;place-items:center;flex:none}
+.chk i::after{content:"";width:9px;height:5px;border:2.5px solid #fff;border-top:0;border-right:0;transform:rotate(-45deg) translate(1px,-1px)}
+/* flows */
+.flow{display:grid;gap:10px}
+.fs{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;align-items:center;background:var(--card);border-radius:16px;padding:12px 14px;border:2px solid transparent;transition:border-color .3s}
+.fs .n{width:44px;height:44px;border-radius:12px;background:var(--soft);display:grid;place-items:center;font-weight:800;color:var(--muted);transition:.3s}
+.fs.d{border-color:var(--blue)}
+.fs.d .n{background:var(--blue);color:#fff}
+.fs.alt{border:2px dashed var(--line)}
+.fs b{display:block;line-height:1.3}
+/* officer */
+.olist{display:grid;gap:6px}
+.orow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;text-align:left;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:10px 12px;font-size:13px}
+.orow[aria-pressed=true]{border-color:var(--blue);box-shadow:0 0 0 3px var(--bluesoft)}
+.orow b{font-size:14px}
+/* integrations */
+.hub{display:grid;grid-template-columns:minmax(0,1fr) 200px minmax(0,1fr);gap:16px;align-items:center}
+.hcol{display:grid;gap:10px}
+.node{text-align:left;border:1px solid var(--line);background:var(--card);border-radius:14px;padding:10px 14px;display:flex;justify-content:space-between;gap:10px;align-items:center;min-height:50px;font-weight:700;font-size:14px;flex-wrap:wrap}
+.node[aria-pressed=true]{border-color:var(--blue);box-shadow:0 0 0 3px var(--bluesoft)}
+.core{background:var(--blue);color:#fff;border-radius:22px;padding:22px 16px;text-align:center;font-weight:800;font-size:18px;line-height:1.2;position:relative;box-shadow:0 16px 30px rgba(20,99,255,.3)}
+.core svg{width:52px;height:52px;margin:0 auto 10px;display:block}
+.core::before,.core::after{content:"";position:absolute;top:50%;width:16px;height:2px;background:var(--blue)}
+.core::before{left:-16px}.core::after{right:-16px}
+.detail{margin-top:14px;background:var(--card);border-radius:16px;padding:14px 18px;min-height:70px}
+/* table */
+.tw{overflow-x:auto;background:var(--card);border-radius:20px;padding:8px 14px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:12px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+tr:last-child td{border-bottom:0}
+th{font-size:13px;color:var(--muted);font-weight:700}
+td.v{font-weight:800;white-space:nowrap;color:var(--blue2);font-size:17px}
+td a{color:var(--blue2);font-weight:600}
+/* timeline */
+.tl{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;position:relative;padding-top:38px}
+.tl::before{content:"";position:absolute;top:15px;left:0;right:0;height:6px;border-radius:6px;background:var(--line)}
+.tl .fill{position:absolute;top:15px;left:0;height:6px;border-radius:6px;background:var(--blue);width:0}
+.on .tl .fill{animation:fill 1.6s .3s cubic-bezier(.4,0,.2,1) forwards}
+@keyframes fill{to{width:100%}}
+.stg{position:relative;background:var(--card);border-radius:16px;padding:16px;font-size:15px;font-weight:600}
+.stg::before{content:"";position:absolute;top:-33px;left:16px;width:22px;height:22px;border-radius:50%;background:var(--card);border:5px solid var(--blue)}
+.stg b{display:block;color:var(--blue2);font-size:13px;margin-bottom:6px}
+/* ticket */
+.ticket{background:linear-gradient(135deg,#1463ff,#0a3fb8);color:#fff;border-radius:16px;padding:14px;display:grid;grid-template-columns:64px minmax(0,1fr);gap:12px;align-items:center}
+.ticket .ph{width:64px;height:78px;border-radius:10px;background:rgba(255,255,255,.2);display:grid;place-items:end center;overflow:hidden}
+.ticket small{display:block;font-size:11px;opacity:.85}
+.ov{position:fixed;inset:60px 0 0;background:var(--bg);z-index:9;overflow-y:auto;padding:24px max(5vw,16px);display:none}
+.ov.open{display:block}
+.ovg{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:10px;max-width:1240px;margin:0 auto}
+.ovg button{text-align:left;border:0;background:var(--card);border-radius:14px;padding:12px 14px;min-height:64px;font-weight:700;font-size:14px;display:flex;gap:10px}
+.ovg button.sec{background:var(--blue);color:#fff}
+.ovg button span{color:var(--blue2);font-variant-numeric:tabular-nums;min-width:1.6em}
+.ovg button.sec span{color:#fff}
+.sample{font-size:12px;color:var(--muted);margin-top:12px}
+/* section numbers, toc */
+.bn{font-size:clamp(56px,7vw,96px);font-weight:800;letter-spacing:-.04em;color:rgba(255,255,255,.22);line-height:.8;font-variant-numeric:tabular-nums}
+.dico{width:72px;height:72px;border-radius:20px;background:var(--bluesoft);color:var(--blue2);display:grid;place-items:center;align-self:start}
+.dico svg{width:36px;height:36px}
+.toc{list-style:none;margin:0;padding:0;display:grid;gap:10px;counter-reset:t;justify-self:end;width:min(100%,440px)}
+.toc li{counter-increment:t;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:16px;padding:16px 18px;font-weight:700;font-size:17px;display:flex;gap:14px;align-items:center}
+.toc li::before{content:counter(t,decimal-leading-zero);font-variant-numeric:tabular-nums;color:rgba(255,255,255,.6);font-size:14px}
+.toc2{display:grid;gap:10px;justify-self:end;width:min(100%,440px)}
+.toc2 div{background:#fff;color:#0f1729;border-radius:16px;padding:16px 18px;font-weight:700;display:flex;gap:14px;align-items:center}
+.toc2 b{color:#1463ff;font-size:14px}
+/* player */
+.player{background:var(--card);border-radius:18px;overflow:hidden;border:1px solid var(--line);box-shadow:0 24px 60px rgba(10,40,120,.18);color:var(--ink)}
+.full .player{box-shadow:0 30px 80px rgba(0,10,50,.45);border:0}
+.pchrome{height:34px;display:flex;align-items:center;gap:6px;padding:0 12px;background:var(--soft);border-bottom:1px solid var(--line)}
+.pchrome i{width:10px;height:10px;border-radius:50%;background:var(--line)}
+.purl{margin-left:8px;flex:1;height:22px;border-radius:6px;background:var(--card);font-size:11px;color:var(--muted);display:flex;align-items:center;padding:0 10px;white-space:nowrap;overflow:hidden}
+.pscr{position:relative;height:clamp(360px,52vh,480px);background:var(--bg);overflow:hidden}
+.player[data-small] .pscr{height:clamp(340px,46vh,430px)}
+.pview{position:absolute;inset:0;overflow:hidden;scrollbar-width:none}
+.pcur{position:absolute;left:72%;top:78%;width:22px;height:22px;z-index:6;pointer-events:none;transition:left .6s cubic-bezier(.3,.7,.2,1),top .6s cubic-bezier(.3,.7,.2,1);filter:drop-shadow(0 2px 3px rgba(0,0,0,.35))}
+.rip{position:absolute;width:40px;height:40px;margin:-20px 0 0 -20px;border-radius:50%;border:3px solid #1463ff;opacity:0;z-index:5;pointer-events:none}
+.rip.go{animation:rip .5s ease-out}
+@keyframes rip{from{opacity:.9;transform:scale(.3)}to{opacity:0;transform:scale(1.2)}}
+.pcapo{position:absolute;left:12px;bottom:12px;max-width:calc(100% - 24px);background:rgba(10,18,40,.86);color:#fff;font-size:13px;font-weight:700;padding:7px 12px;border-radius:9px;z-index:7}
+.pctl{display:flex;align-items:center;gap:10px;padding:8px 12px;border-top:1px solid var(--line)}
+.pbtn{width:40px;height:40px;border-radius:50%;border:0;background:var(--blue);color:#fff;display:grid;place-items:center;flex:none}
+.pbtn svg{width:16px;height:16px}
+.psegs{display:flex;gap:4px;flex:1}
+.pseg{flex:1;height:40px;border:0;background:none;padding:0;display:flex;align-items:center}
+.pseg i{display:block;width:100%;height:6px;border-radius:6px;background:var(--line);overflow:hidden}
+.pseg i b{display:block;height:100%;width:0;background:var(--blue)}
+.pn{font-size:12px;font-weight:700;color:var(--muted);font-variant-numeric:tabular-nums;min-width:30px;text-align:right}
+.ph{height:44px;background:var(--card);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:8px;padding:0 14px;font-size:13px}
+.ph svg{width:22px;height:22px}
+.pg{padding:14px 16px 60px;display:grid;gap:10px}
+.crumb{font-size:12px;color:var(--muted)}
+.pg h4{margin:0;font-size:18px;font-weight:800;letter-spacing:-.01em;line-height:1.2}
+.pc{background:var(--card);border-radius:14px;padding:12px 14px;display:grid;gap:8px;font-size:13px}
+.o{display:flex;gap:10px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:13px;transition:background .2s,border-color .2s}
+.o b{display:block}
+.o small{display:block;color:var(--muted);font-size:11px}
+.o .cb{width:18px;height:18px;border-radius:5px;border:2px solid #b4bfd3;flex:none;display:grid;place-items:center;transition:.2s}
+.o .cb.r{border-radius:50%}
+.o.on{border-color:var(--blue);background:var(--bluesoft)}
+.o.on .cb{background:var(--blue);border-color:var(--blue)}
+.o.on .cb::after{content:"";width:8px;height:4px;border:2px solid #fff;border-top:0;border-right:0;transform:rotate(-45deg) translate(1px,-1px)}
+.f{border:1px solid var(--line);border-radius:10px;padding:6px 10px;background:var(--card);font-size:13px;transition:border-color .2s,box-shadow .2s}
+.f label{display:block;font-size:11px;color:var(--muted)}
+.f .v{min-height:20px;font-weight:600}
+.f.foc{border-color:var(--blue);box-shadow:0 0 0 3px var(--bluesoft)}
+.f.foc .v::after{content:"|";color:var(--blue);animation:blink .8s steps(1) infinite}
+.f.fl{background:var(--bluesoft)}
+@keyframes blink{50%{opacity:0}}
+.rw{display:flex;align-items:center;gap:10px;font-size:13px;padding:4px 0}
+.rw .ic{width:18px;height:18px;border-radius:50%;background:var(--line);flex:none;display:grid;place-items:center}
+.rw.load .ic{background:none;border:2.5px solid var(--bluesoft);border-top-color:var(--blue);animation:spin .7s linear infinite}
+.rw.ok .ic{background:var(--green)}
+.rw.ok .ic::after{content:"";width:7px;height:4px;border:2px solid #fff;border-top:0;border-right:0;transform:rotate(-45deg) translate(1px,-1px)}
+.rw .r{margin-left:auto;font-weight:700;opacity:0;transition:opacity .3s;text-align:right}
+.rw.ok .r{opacity:1}
+@keyframes spin{to{transform:rotate(360deg)}}
+.b{height:36px;padding:0 14px;border-radius:9px;border:0;background:var(--blue);color:#fff;font-weight:700;font-size:12px;justify-self:start;transition:transform .15s;cursor:default}
+.b.o2{background:var(--card);border:1px solid var(--blue);color:var(--blue2)}
+.pr{transform:scale(.93)}
+.hid:not(.vis){display:none}
+.vis{animation:pop2 .35s both}
+@keyframes pop2{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.mod{position:absolute;inset:0;background:rgba(10,20,45,.45);display:grid;place-items:center;z-index:3;padding:16px}
+.mod .pc{width:min(380px,100%);box-shadow:0 20px 40px rgba(0,0,0,.25)}
+.bar{height:8px;border-radius:8px;background:var(--line);overflow:hidden}
+.bar b{display:block;height:100%;width:0;background:var(--blue);transition:width 1.2s}
+.bar.full b{width:100%}
+.tb{display:flex;gap:2px;border-bottom:1px solid var(--line);overflow:hidden}
+.tb span{padding:8px 7px;font-size:12px;font-weight:700;color:var(--muted);border-bottom:2px solid transparent;white-space:nowrap}
+.tb span.a{color:var(--blue2);border-color:var(--blue)}
+.wk{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;font-size:11px;text-align:center}
+.wk span{background:var(--card);border-radius:6px;padding:7px 2px;border:1px solid var(--line)}
+.wk .hd{background:none;border:0;font-weight:700;color:var(--muted)}
+.wk .bz{background:var(--line);color:var(--muted)}
+.wk .on{background:var(--blue);color:#fff;border-color:var(--blue)}
+/* portal-faithful pages (scaled) */
+.vp{position:absolute;left:0;top:0;transform-origin:0 0;background:#fff;font-family:Onest,Manrope,system-ui,sans-serif;color:#1B2433;font-size:14px;line-height:20px;min-height:100%}
+.vp.tr{transition:transform .45s cubic-bezier(.3,.7,.2,1)}
+.pmod{position:absolute;inset:0;z-index:4;background:rgba(14,34,64,.45);display:grid;place-items:center;padding:16px;font-family:Onest,Manrope,system-ui,sans-serif;color:#1B2433}
+.pmod:empty{display:none}
+.pmc{background:#fff;border-radius:8px;padding:24px;width:min(320px,100%);display:flex;flex-direction:column;gap:12px;align-items:center;text-align:center;font-size:13px}
+.pmc h5{margin:0;font-size:18px}
+.pspin{width:34px;height:34px;border:3px solid #E8EFFF;border-top-color:#0B5CFF;border-radius:50%;animation:spin .9s linear infinite}
+.pok{width:44px;height:44px;border-radius:50%;border:3px solid #007A64;display:grid;place-items:center}
+.pok::after{content:"";width:16px;height:8px;border:3px solid #007A64;border-top:0;border-right:0;transform:rotate(-45deg) translate(1px,-2px)}
+.pt{height:64px;background:#0068FF;color:#fff;display:flex;align-items:center;gap:32px;padding:0 32px}
+.pl{display:flex;align-items:center;gap:10px}
+.pl svg{width:30px;height:34px}
+.pl b{display:block;font-size:13px;letter-spacing:.03em;line-height:1}
+.pl small{display:block;font-size:8px;letter-spacing:.14em;opacity:.6;line-height:1;margin-top:3px}
+.pt nav{flex:1;display:flex;justify-content:center;gap:56px;font-size:13px;font-weight:600}
+.pu{font-size:14px;font-weight:500}
+.pu i{font-style:normal;opacity:.75;font-size:12px}
+.pcab{display:flex;align-items:stretch;min-height:900px}
+.pside{flex:0 0 270px;background:#EFF4FC;padding:22px 0;font-size:13px}
+.pside .ord{margin:0 22px 22px;display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border-radius:12px;background:#1A6BFF;color:#fff;font-weight:700}
+.pside div{display:flex;align-items:center;gap:12px;padding:12px 22px;font-weight:700}
+.pside div.s{padding:10px 22px 10px 58px;font-weight:400}
+.pside div.on{background:#fff;border-left:2px solid #1B2433;font-weight:700;margin-right:10px}
+.pside div span{flex:1}
+.pside i{font-style:normal;min-width:30px;height:20px;padding:0 7px;border-radius:10px;background:#1A6BFF;color:#fff;font-size:11px;font-weight:700;display:inline-flex;align-items:center;justify-content:center}
+.pside .ic{width:20px;height:20px;border:2px solid #1B2433;border-radius:4px;flex:none}
+.pmain{flex:1;padding:24px 40px 60px;min-width:0}
+.pcr{font-size:12px;color:#5A6577;margin-bottom:16px}
+.pcr u{color:#5A6577}
+.ph1{font-size:22px;line-height:28px;font-weight:700;margin:0 0 24px;max-width:640px}
+.ph2{font-size:20px;line-height:26px;font-weight:700;margin:0 0 16px}
+.ph3{font-size:16px;font-weight:700;margin:24px 0 10px}
+.pbig{font-size:28px;line-height:34px;font-weight:700;margin:0 0 24px}
+.pst{display:flex;margin-bottom:8px;position:relative}
+.pst::before{content:"";position:absolute;left:5%;right:5%;top:14px;height:1px;background:#E8EFFF}
+.pst div{flex:1;display:flex;flex-direction:column;align-items:center;gap:8px;font-size:12px;line-height:16px;color:#5A6577;text-align:center;padding:0 4px;position:relative}
+.pst b{width:28px;height:28px;border-radius:50%;background:#fff;border:1px solid #BFBFBF;color:#6E6D6D;display:grid;place-items:center;font-weight:400;font-size:13px}
+.pst .c{color:#1B2433;font-weight:600}
+.pst .c b{background:#E5F0FF;border-color:#0068FF;color:#0068FF}
+.pst .d{color:#1B2433}
+.pst .d b{background:#007A64;border:2px solid #007A64;color:transparent;position:relative}
+.pst .d b::after{content:"";position:absolute;width:9px;height:5px;border:2px solid #fff;border-top:0;border-right:0;transform:rotate(-45deg);top:9px;left:8px}
+.pcnt{text-align:center;font-size:12px;color:#5A6577;margin:4px 0 28px}
+.pinfo{background:#EDF3FF;border-radius:4px;padding:12px 16px;font-size:13px;max-width:560px;margin-bottom:16px}
+.phint{background:#FFF6DA;color:#4D3A00;border-radius:4px;padding:10px 16px;font-size:13px;max-width:560px;margin:6px 0 10px 32px}
+.phint.n{margin-left:0}
+.pp .f{border:0;border-bottom:1px solid #C8D0DC;border-radius:0;padding:6px 0 8px;background:transparent;max-width:520px;margin-bottom:18px;font-size:14px;box-shadow:none}
+.pp .f label{font-size:11px;color:#5A6577}
+.pp .f .v{font-weight:400;min-height:20px}
+.pp .f.foc{border-bottom:2px solid #0B5CFF;box-shadow:none}
+.pp .f.fl{background:transparent}
+.pp .f.lk .v::after{content:"🔒";float:right;font-size:11px;opacity:.5}
+.pp .o{border:0;background:none;padding:6px 0;font-size:14px;border-radius:0}
+.pp .o b{font-weight:400}
+.pp .o .cb{width:18px;height:18px;border-radius:3px;border:2px solid #7A8596}
+.pp .o .cb.r{border-radius:50%}
+.pp .o.on{background:none}
+.pp .o.on .cb{background:#0B5CFF;border-color:#0B5CFF}
+.pdz{border:1px dashed #C8D0DC;border-radius:8px;padding:18px;text-align:center;font-size:13px;color:#5A6577;max-width:560px}
+.pdz u{color:#0B5CFF;font-weight:500}
+.pfile{display:flex;justify-content:space-between;border-bottom:1px solid #E3E8F0;padding:8px 0;font-size:13px;max-width:560px}
+.pbtns{display:flex;gap:12px;margin-top:32px}
+.pbb,.pbo{min-height:44px;padding:0 24px;border-radius:6px;font-size:14px;font-weight:600;border:1px solid #0B5CFF;background:#0B5CFF;color:#fff;font-family:inherit}
+.pbo{background:#fff;color:#0B5CFF}
+.ptab{width:100%;border-collapse:collapse;font-size:13px;font-family:inherit}
+.ptab th{text-align:left;font-weight:400;color:#1B2433;padding:14px 10px;border-bottom:1px solid #E3E8F0;white-space:nowrap}
+.ptab td{padding:13px 10px;border-bottom:1px solid #EEF1F5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:260px}
+.ptab tr.hl td{background:#FFF8E1}
+.ptab tr.nw td{background:#EAF7F1}
+.pbar{display:flex;gap:8px;margin-bottom:12px}
+.pbar span{min-height:36px;padding:0 12px;border-radius:6px;background:#F2F6FC;font-size:12px;font-weight:700;display:inline-flex;align-items:center}
+.pbar .sr{margin-left:auto;width:260px;border-radius:18px;color:#7A8596;font-weight:400}
+.sp1{display:inline-block;padding:2px 10px;border-radius:12px;font-size:12px;font-weight:500;background:#FFDDB0;color:#5C3A00}
+.sp1.g{background:#E3F4EF;color:#007A64}.sp1.b{background:#E5F0FF;color:#0047D6}.sp1.x{background:#E4E6EA;color:#3A3F47}
+.pdoc{background:#E9ECF1;padding:20px;border-radius:0 0 6px 6px;max-width:760px}
+.pdtb{background:#3A3F47;color:#fff;border-radius:6px 6px 0 0;padding:8px 12px;font-size:13px;max-width:760px;display:flex;justify-content:space-between}
+.pdpg{background:#fff;padding:32px 40px;font-family:'Times New Roman',Georgia,serif;font-size:14px;line-height:20px;color:#111}
+.pdpg h6{text-align:center;margin:0 0 4px;font-size:16px}
+.pdpg h5{margin:16px 0 6px;font-size:14px;border-bottom:1px solid #999;padding-bottom:4px}
+.pdpg dl{display:grid;grid-template-columns:190px 1fr;gap:3px 14px;margin:0}
+.pdpg dt{color:#444}.pdpg dd{margin:0}
+.pauth{max-width:780px;margin:24px auto;border:1px solid #DDE1E7;border-radius:6px;padding:36px;display:grid;grid-template-columns:1fr 1fr;gap:48px}
+.pam{display:flex;align-items:center;gap:12px;min-height:68px;padding:10px 12px;border-radius:12px;background:#F5F5F5;font-weight:600;margin-bottom:14px}
+.pam i{width:46px;height:46px;border-radius:10px;display:grid;place-items:center;font-style:italic;font-weight:700;background:#000;color:#fff}
+.pam i.k{background:#fff;color:#000;font-style:normal}
+.pcard{border:1px solid #E3E8F0;border-radius:12px;padding:18px 26px 4px;max-width:880px;margin-bottom:28px}
+.prow{display:grid;grid-template-columns:220px 1fr;gap:16px;padding:12px 0;border-bottom:1px solid #EEF1F5;font-size:14px}
+.prow:last-child{border-bottom:0}
+.prow span{font-size:12px}
+.pchk{display:flex;gap:10px;align-items:center;padding:12px 0;border-bottom:1px solid #EEF1F5;font-size:13px;color:#007A64}
+.pchk .ic{width:16px;height:16px;border-radius:50%;border:2px solid #C8D0DC;flex:none}
+.pchk.load .ic{border-color:#E8EFFF;border-top-color:#0B5CFF;animation:spin .7s linear infinite}
+.pchk.ok .ic{border-color:#007A64;background:#fff;position:relative}
+.pchk.ok .ic::after{content:"";position:absolute;left:3px;top:3px;width:6px;height:3px;border:2px solid #007A64;border-top:0;border-right:0;transform:rotate(-45deg)}
+.pchk:not(.ok) span{color:#7A8596}
+.pseg2{display:flex;gap:28px;margin:8px 0 18px}
+.player.big{position:fixed;inset:60px 0 0 0;z-index:20;border-radius:0;display:flex;flex-direction:column;animation:none!important}
+.player.big .pscr{height:auto!important;flex:1}
+.player[data-demo=shell] .pscr,.player[data-demo=off] .pscr{height:clamp(380px,60vh,580px)}
+.cons{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.cons span{padding:8px 14px;border-radius:99px;background:var(--card);border:1px solid var(--line);font-weight:700;font-size:14px}
+.quote{font-size:clamp(20px,2vw,26px);font-weight:800;line-height:1.3;letter-spacing:-.01em}
+.pps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:stretch}
+.law{display:grid;gap:2px;padding:12px 0;border-top:1px solid var(--line)}
+.law b{color:var(--blue2);font-size:14px}
+.cols.c4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.goal b{display:block;font-size:44px;font-weight:800;color:var(--blue2);letter-spacing:-.03em;line-height:1;margin-bottom:14px}
+.svl{display:grid;gap:10px}
+.sv{background:var(--card);border-radius:16px;padding:16px 18px;display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:4px 14px;align-items:center;border:2px solid transparent;transition:opacity .3s,border-color .3s,transform .3s}
+.sv .n{grid-row:1/3;width:44px;height:44px;border-radius:12px;background:var(--bluesoft);color:var(--blue2);display:grid;place-items:center;font-weight:800}
+.sv b{font-size:16px;line-height:1.3}
+.sv p{grid-column:2/4;margin:0;font-size:14px;color:var(--muted)}
+.sv .amt3{font-weight:800;color:var(--blue2);white-space:nowrap;font-size:14px}
+.sv.ok2{border-color:var(--blue)}
+.sv.ok2 .n{background:var(--blue);color:#fff}
+.sv.off2{opacity:.38}
+.cmp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.arch{margin:6px 0 16px;min-height:150px}
+.arch.five{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.arch.five div{display:flex;flex-direction:column-reverse;gap:3px}
+.arch i{font-style:normal;font-size:11px;font-weight:600;background:var(--redsoft);color:var(--red);border-radius:5px;padding:4px 2px;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.arch b{font-size:11px;background:var(--blue);color:#fff;border-radius:5px;padding:5px 2px;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.arch.one{display:flex;flex-direction:column;gap:6px;justify-content:flex-end}
+.arch.one .tops{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.arch.one .base i{display:block;background:var(--greensoft);color:var(--green);padding:26px 10px;font-size:13px;white-space:normal}
+.on .arch i,.on .arch b{animation:rise .4s both;animation-delay:calc(var(--d,0)*40ms + 300ms)}
+.pr6{list-style:none;margin:0;padding:0;display:grid;gap:6px;counter-reset:p}
+.pr6 li{counter-increment:p;display:grid;grid-template-columns:36px minmax(0,1fr);gap:2px 12px;background:var(--card);border-radius:14px;padding:10px 12px;border:2px solid transparent;transition:border-color .3s,background .3s}
+.pr6 li::before{content:counter(p);grid-row:1/3;width:36px;height:36px;border-radius:10px;background:var(--soft);display:grid;place-items:center;font-weight:800;color:var(--muted);transition:.3s}
+.pr6 li b{font-size:15px}
+.pr6 li span{font-size:13px;color:var(--muted);line-height:1.35}
+.pr6 li.a{border-color:var(--blue)}
+.pr6 li.a::before{background:var(--blue);color:#fff}
+.ab{display:grid;gap:8px}
+.abr{display:grid;grid-template-columns:minmax(0,1fr) 48px minmax(0,1fr);align-items:stretch;gap:0}
+.abr div{border-radius:14px;padding:14px 18px;font-size:16px;font-weight:600;display:flex;align-items:center;transition:opacity .35s,transform .35s}
+.abr .as{background:var(--card);color:var(--muted)}
+.abr .tb2{background:var(--blue);color:#fff}
+.abr .ar{display:grid;place-items:center;color:var(--blue2);font-size:22px;font-weight:800;background:none;padding:0}
+.ab.m0 .tb2,.ab.m0 .ar{opacity:.12}
+.ab.m1 .as,.ab.m1 .ar{opacity:.12}
+.abh{display:grid;grid-template-columns:minmax(0,1fr) 48px minmax(0,1fr);font-weight:800;font-size:14px;color:var(--muted);padding:0 18px}
+.hub3{display:grid;gap:10px}
+.hub3 .core::before,.hub3 .core::after{display:none}
+.val h3{color:var(--blue2)}
+.kpi{display:flex;justify-content:space-between;gap:14px;align-items:center;padding:11px 0;border-top:1px solid var(--line);font-size:16px;font-weight:600}
+.kpi i{font-style:normal;width:34px;height:34px;border-radius:10px;background:var(--greensoft);color:var(--green);display:grid;place-items:center;font-weight:800;flex:none}
+.kpi i.u{background:var(--bluesoft);color:var(--blue2)}
+table.rk td:first-child{font-weight:700;width:38%}
+table.rk tr{transition:background .2s}
+table.rk tbody tr:hover{background:var(--bluesoft)}
+.tl3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;position:relative;padding-top:38px}
+.tl3::before{content:"";position:absolute;top:15px;left:0;right:0;height:6px;border-radius:6px;background:var(--line)}
+.tl3 .fill{position:absolute;top:15px;left:0;height:6px;border-radius:6px;background:var(--blue);width:0}
+.on .tl3 .fill{animation:fill 1.6s .3s cubic-bezier(.4,0,.2,1) forwards}
+.tl3 .stg b{font-size:28px;font-weight:800;margin-bottom:6px}
+.toc2 div b{color:#1463ff}
+@media(max-width:900px){.g2,.hero{grid-template-columns:minmax(0,1fr)}.hero .art{justify-self:center;max-width:380px}.hub{grid-template-columns:minmax(0,1fr)}.core::before,.core::after{display:none}.tl{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:600px){.bn{display:none}.bh{grid-template-columns:minmax(0,1fr)}.toc,.toc2{justify-self:stretch}.ttl,.pill{display:none}.g2e{grid-template-columns:minmax(0,1fr)}.bh{grid-template-columns:minmax(0,1fr) 84px}.ill{width:84px}.mside{grid-template-columns:minmax(0,1fr)}.menu{display:none}.fields{grid-template-columns:minmax(0,1fr)}.dcard{grid-template-columns:minmax(0,1fr)}.dcard svg{display:none}.tl{grid-template-columns:minmax(0,1fr);padding-top:0;padding-left:34px}.tl::before{top:0;bottom:0;left:8px;width:6px;height:auto;right:auto}.tl .fill{display:none}.stg::before{top:16px;left:-35px}table{font-size:13px}th,td{padding:8px 6px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.deck{scroll-behavior:auto}.tl .fill{width:100%}}
+.g48{grid-template-columns:minmax(0,4fr) minmax(0,8fr)}
+@media(max-width:900px){.g48{grid-template-columns:minmax(0,1fr)}.pps,.cmp,.cols.c4{grid-template-columns:minmax(0,1fr)}.tl3{grid-template-columns:minmax(0,1fr)}.tl3::before,.tl3 .fill{display:none}.tl3 .stg::before{display:none}.tl3{padding-top:0}}
+@media(max-width:600px){.abr,.abh{grid-template-columns:minmax(0,1fr)}.abr .ar{display:none}.abh{display:none}.arch.five i{font-size:9px}}
+
+.scene{position:relative;background:#0b1020;color:#fff;overflow:hidden auto;justify-content:safe center}
+.scene .bgv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.45}
+.scene .dust{position:absolute;inset:0;width:100%;height:100%}
+.scene .ruin{position:absolute;left:0;right:0;bottom:0;height:55%;width:100%}
+.scene::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(8,12,26,.92) 0%,rgba(8,12,26,.7) 55%,rgba(8,12,26,.35) 100%);pointer-events:none}
+.sc-in .lab{justify-self:start}
+.sc-in{position:relative;z-index:2;padding:clamp(24px,4vw,56px) max(5vw,16px);display:grid;gap:14px}
+.glass{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:20px;padding:22px;backdrop-filter:blur(6px)}
+.glass.bl2{background:rgba(20,99,255,.85);border-color:transparent}
+.goal{text-align:left;cursor:pointer;border:2px solid transparent;transition:border-color .3s,transform .3s,background .3s;font:inherit;color:inherit}
+.goal.act{border-color:var(--blue);transform:translateY(-4px);box-shadow:0 14px 30px rgba(20,99,255,.18)}
+.gviz{margin-top:16px;background:var(--card);border-radius:20px;padding:18px}
+.gsteps{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;position:relative}
+.gsteps div{background:var(--soft);border-radius:12px;padding:12px 10px;font-size:13px;font-weight:700;color:var(--muted);transition:background .35s,color .35s,transform .35s;position:relative}
+.gsteps div b{display:block;font-size:20px;margin-bottom:4px;color:inherit}
+.gsteps div.hit{background:var(--blue);color:#fff;transform:translateY(-3px)}
+.gnote{margin-top:12px;font-size:16px;font-weight:700;min-height:26px;color:var(--blue2)}
+.way{display:grid;gap:8px;margin-top:4px}
+.wrow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:13px;font-weight:700}
+.wrow .pc2{background:var(--blue);color:#fff;border-radius:10px;padding:8px 12px}
+.wrow .zz{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:6px 10px}
+.wrow .tm{color:var(--muted);font-weight:600;min-width:72px}
+.on .wrow{animation:rise .4s both;animation-delay:calc(var(--i)*120ms)}
+.val{border:2px solid transparent;transition:border-color .3s,transform .3s,box-shadow .3s;cursor:pointer}
+.val.act{border-color:var(--blue);transform:translateY(-4px);box-shadow:0 14px 30px rgba(20,99,255,.18)}
+.viz{height:92px;border-radius:14px;background:var(--soft);margin-bottom:14px;display:flex;align-items:center;justify-content:center;gap:6px;padding:10px;overflow:hidden}
+.vz1{flex-wrap:wrap;align-content:center}
+.vz1 .p{flex-basis:100%;text-align:center;background:var(--blue);color:#fff;border-radius:8px;padding:6px 8px;font-size:12px;font-weight:700;white-space:nowrap}
+.vz1 .ar,.vz4 .ar{color:var(--blue2);font-weight:800}
+.vz1 i{font-style:normal;font-size:11px;font-weight:700;border-radius:99px;padding:3px 7px;opacity:.15;transition:opacity .4s;white-space:nowrap}
+.vz1 .s1{background:#ffddb0;color:#5c3a00}.vz1 .s2{background:var(--bluesoft);color:var(--blue2)}.vz1 .s3{background:var(--greensoft);color:var(--green)}
+.act .vz1 i{opacity:1}.act .vz1 .s2{transition-delay:.4s}.act .vz1 .s3{transition-delay:.8s}
+.vz2{flex-direction:column;align-items:stretch}
+.vz2 div{display:grid;grid-template-columns:12px 1fr 18px;gap:8px;align-items:center}
+.vz2 i{width:12px;height:12px;border-radius:3px;background:var(--line)}
+.vz2 span{height:8px;border-radius:4px;background:var(--line)}
+.vz2 em{font-style:normal;color:var(--green);font-weight:800;opacity:0;transition:opacity .3s}
+.act .vz2 em{opacity:1}.act .vz2 div:nth-child(2) em{transition-delay:.4s}.act .vz2 div:nth-child(3) em{transition-delay:.8s}
+.act .vz2 i{background:var(--blue)}
+.vz3{align-items:flex-end}
+.vz3 span{flex:1;max-width:22px;height:12%;border-radius:4px 4px 0 0;background:var(--line);transition:height .7s cubic-bezier(.3,.7,.2,1),background .3s}
+.act .vz3 span{height:var(--h);background:var(--blue)}
+.vz4 span{border-radius:8px;padding:6px 10px;font-size:12px;font-weight:700;transition:all .5s}
+.vz4 .pa{background:var(--line);color:var(--muted)}
+.vz4 .on2{background:var(--line);color:var(--muted)}
+.act .vz4 .pa{text-decoration:line-through;opacity:.5}
+.act .vz4 .on2{background:var(--blue);color:#fff;transition-delay:.4s}
+.lanes{background:var(--card);border-radius:20px;padding:18px 20px;display:grid;gap:10px}
+.ln{display:grid;grid-template-columns:220px minmax(0,1fr);gap:14px;align-items:center;font-size:14px;font-weight:700}
+.lb{height:26px;border-radius:8px;background:var(--soft);position:relative;overflow:hidden;display:flex}
+.lb i{display:block;height:100%;width:0;border-radius:8px}
+.lb .ap{background:repeating-linear-gradient(45deg,#e3a23a 0 10px,#f0bd62 10px 20px)}
+.lb .dv1{background:var(--blue)}
+.lb .wt{background:repeating-linear-gradient(45deg,var(--line) 0 8px,transparent 8px 16px)}
+.lb .dv2{background:var(--blue)}
+.on .lb .ap{animation:gw 2.4s .3s forwards;--w:78%}
+.on .lb .dv1{animation:gw 1.6s .3s forwards;--w:46%}
+.on .lb .wt{animation:gw 2.4s .3s forwards;--w:78%}
+.on .lb .dv2{animation:gw 1s 2.7s forwards;--w:22%}
+@keyframes gw{to{width:var(--w)}}
+table.rk td:nth-child(3){color:var(--green);font-weight:600}
+@media(max-width:900px){.gsteps{grid-template-columns:repeat(3,minmax(0,1fr))}.ln{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){.lb .ap,.lb .wt{width:78%}.lb .dv1{width:46%}.lb .dv2{width:22%}}
+
+
+.ab{gap:6px}
+.abr div{font-size:15px;padding:11px 14px}
+.abr .ar{animation:none}
+.g11{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+@media(max-width:900px){.g11{grid-template-columns:minmax(0,1fr)}}
+.reg{background:var(--card);border-radius:20px;padding:22px;border:2px solid var(--blue)}
+.xl{display:grid;grid-template-columns:minmax(0,.9fr) 30px minmax(0,1.3fr);gap:8px;align-items:center}
+.xls{display:grid;gap:6px}
+.xls span{background:#e7f4ec;color:#1d6f42;border-radius:8px;padding:7px 10px;font-size:12px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.on .xls span{animation:fly .9s both;animation-delay:calc(var(--k)*180ms + 500ms)}
+@keyframes fly{0%{opacity:1;transform:none}60%{opacity:.25;transform:translateX(30px) scale(.9)}100%{opacity:.25;transform:translateX(30px) scale(.9)}}
+.xar{font-size:24px;font-weight:800;color:var(--blue2);text-align:center}
+.rg{background:var(--soft);border-radius:12px;padding:10px;display:grid;gap:5px}
+.rg b{font-size:13px}
+.rr{display:flex;justify-content:space-between;gap:6px;background:var(--card);border-radius:8px;padding:6px 8px;font-size:12px}
+.rr span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rr em{font-style:normal;font-weight:700;color:var(--red)}
+.rr em.ok{color:var(--blue2)}
+.rr.dup{opacity:0}
+.on .rr{animation:rise .4s both;animation-delay:calc(var(--k)*180ms + 1.2s)}
+.on .rr.dup{animation:dupin .5s 2.2s both}
+@keyframes dupin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none;background:var(--redsoft)}}
+.src3{background:var(--card);border-radius:14px;padding:14px 16px;border-left:4px solid var(--blue);display:grid;gap:2px}
+.src3 span{color:var(--muted);font-size:14px}
+.kpi i{animation:none!important}
+.kpi i span{display:inline-block}
+.kpi .gd{animation:gd 1.4s ease-in-out infinite}
+.kpi .gu{animation:gu 1.4s ease-in-out infinite}
+.kpi .gc{animation:gc 1.4s ease-in-out infinite}
+.kpi:nth-child(odd) i span{animation-delay:.35s}
+@keyframes gd{0%,100%{transform:translateY(-3px);opacity:.55}50%{transform:translateY(4px);opacity:1}}
+@keyframes gu{0%,100%{transform:translateY(3px);opacity:.55}50%{transform:translateY(-4px);opacity:1}}
+@keyframes gc{0%,100%{transform:scale(.8);opacity:.6}50%{transform:scale(1.25);opacity:1}}
+.kpi:nth-child(odd) i{animation-delay:.4s}
+@keyframes pulse{0%,100%{transform:scale(1);box-shadow:0 0 0 0 rgba(14,125,82,.35)}50%{transform:scale(1.12);box-shadow:0 0 0 8px rgba(14,125,82,0)}}
+.kpi i.u{animation-name:pulseb}
+@keyframes pulseb{0%,100%{transform:scale(1);box-shadow:0 0 0 0 rgba(20,99,255,.35)}50%{transform:scale(1.12);box-shadow:0 0 0 8px rgba(20,99,255,0)}}
+@media(max-width:600px){.xl{grid-template-columns:minmax(0,1fr)}.xar{transform:rotate(90deg)}}
+/* слайд «Цінність проєкту»: іскри поверх затемнення, текст ліворуч, будинки праворуч відкриті */
+.scene .dust{z-index:1;pointer-events:none}
+.scene .ruin{z-index:1}
+.scene::after{z-index:0}
+.scene .sc-in{z-index:2}
+.scene .glass{background:rgba(11,16,32,.35);-webkit-backdrop-filter:none;backdrop-filter:none;border-color:rgba(255,255,255,.22)}
+.scene .glass.bl2{background:rgba(20,99,255,.5);border-color:rgba(130,175,255,.6)}
+@media(min-width:901px){.scene .sc-in{margin-left:0;max-width:68%;gap:12px}.scene .g2e{grid-template-columns:minmax(0,1fr) minmax(0,.85fr)}.scene .sc-in h2{font-size:clamp(26px,2.7vw,40px)!important;max-width:26ch!important}.scene .sc-in .big{font-size:16px;line-height:1.5}.scene .glass{padding:18px 20px}.scene .glass p{font-size:15px;line-height:1.5}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <defs>
+  <symbol id="lg" viewBox="0 0 40 40"><rect width="40" height="40" rx="10" fill="#1463ff"/><path d="M13 9h5v9.5L25.5 9H32l-8.8 10.6L32.5 31H26l-6.6-8.4-1.4 1.7V31h-5z" fill="#fff"/></symbol>
+ </defs>
+</svg>
+
+<header class="top">
+  <div class="logo"><svg><use href="#lg"/></svg><span>ПОРТАЛ ПОСЛУГ<small>Київ</small></span></div>
+  <div class="ttl" id="ttl"></div>
+  <nav class="nav">
+    <button class="pill" id="ovb" aria-expanded="false">Зміст</button>
+    <button class="ib" id="prev" aria-label="Попередній слайд"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <span class="cnt" id="cnt"></span>
+    <button class="ib p" id="next" aria-label="Наступний слайд"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg></button>
+  </nav>
+  <div class="prog" id="prog"></div>
+</header>
+<div class="ov" id="ov"><div class="ovg" id="ovg"></div></div>
+
+<main class="deck" id="deck">
+
+<section class="slide full" data-t="Назва проєкту" data-sec="1">
+ <div class="in hero" style="grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr)">
+  <div class="rise" style="--i:0">
+   <span class="lab">Презентація проєкту · 2027 · Портал послуг</span>
+   <h1 style="font-size:clamp(28px,3vw,42px)">Матеріальна допомога постраждалим внаслідок обстрілів, спричинених збройною агресією РФ проти України</h1>
+   <p class="sub">Комплексна цифрова послуга на Порталі послуг</p>
+   <p style="margin-top:22px;font-weight:700">Замовник: Департамент соціальної та ветеранської політики</p>
+  </div>
+  <div class="toc2 rise" style="--i:2"><div><b>01</b>Поранення</div><div><b>02</b>Загибель члена сім’ї</div><div><b>03</b>Пошкодження житла</div><div><b>04</b>Тимчасове відселення</div><div><b>05</b>Щомісячна допомога на період відселення</div></div>
+ </div>
+</section>
+
+<section class="slide scene" data-t="Цінність проєкту">
+ <video class="bgv" src="bg.mp4" autoplay muted loop playsinline onerror="this.remove()"></video>
+ <canvas class="dust" aria-hidden="true"></canvas>
+ <svg class="ruin" viewBox="0 0 1200 400" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><g fill="#253149"><path d="M0 400V250h70v-60h60v210z"/><path d="M150 400V140h120v40l20 10 10 40 25 15v155z"/><path d="M360 400V210h90v190z"/><path d="M470 400V90h50l15 30 30-10 15 40v250z"/><path d="M600 400V230l40-30 30 20 20-15v195z"/><path d="M730 400V120h140v280z"/><path d="M890 400V260h60v-40h50v180z"/><path d="M1020 400V150h110v250z"/><path d="M1140 400V280h60v120z"/></g><g fill="#0b1020"><rect x="170" y="170" width="18" height="22"/><rect x="210" y="170" width="18" height="22"/><rect x="750" y="150" width="18" height="22"/><rect x="790" y="150" width="18" height="22"/><rect x="830" y="190" width="18" height="22"/><rect x="1040" y="180" width="18" height="22"/><rect x="1080" y="180" width="18" height="22"/><path d="M780 120l25 45 15-20 20 35 30-60z"/><path d="M470 90l30 50 20-30 25 40v-60z"/></g></svg>
+ <div class="in sc-in">
+  <span class="lab rise" style="--i:0">Цінність проєкту</span>
+  <h2 class="rise" style="--i:1;font-size:clamp(28px,3.4vw,46px);max-width:24ch">Коли людина постраждала від обстрілу, вона не повинна самостійно розбиратися, яку допомогу може отримати від міста</h2>
+  <p class="big rise" style="--i:2;max-width:70ch;color:rgba(255,255,255,.88)">Обстріл може призвести до поранення, втрати близьких, пошкодження або руйнування житла. У цей момент людина опиняється в складних обставинах і потребує не лише матеріальної допомоги, а й чіткого розуміння, куди звертатися, що вона може отримати та що для цього потрібно.</p>
+  <div class="g2e" style="margin-top:8px">
+   <div class="glass rise" style="--i:3"><h3>Мета проєкту</h3><p style="margin:0">Спростити шлях до отримання міської допомоги, об'єднавши різні види підтримки в зрозумілий процес, який допомагає людині визначити доступну їй допомогу та подати заяву без необхідності самостійно розбиратися в різних порядках і процедурах.</p></div>
+   <div class="glass bl2 rise" style="--i:4"><h3>Чому це потрібно</h3><p style="margin:0">Після обстрілу людині потрібна допомога, а не пошук порядків. Кожен день з’ясувань — це відкладена підтримка, на яку вона вже має право.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="slide" data-t="Передумови та проблема">
+ <header class="band"><div class="in bh"><div><span class="lab">Передумови та проблема</span><h2>Людина може мати право на декілька видів допомоги, але не завжди знає про всі</h2></div><span class="bn"></span></div></header>
+ <div class="body"><div class="in pps">
+  <div class="box rise" style="--i:1"><span class="st b">Передумови</span><p class="big" style="margin:12px 0 0">Місто запроваджує та розвиває різні види матеріальної допомоги для людей, які постраждали внаслідок обстрілів. Частина процесів уже існує, частина створюється у відповідь на нові потреби людей.</p></div>
+  <div class="box rise" style="--i:2"><span class="st r">Проблема</span><p class="big" style="margin:12px 0 10px">Отримання допомоги передбачає самостійне з'ясування умов, пошук необхідного порядку, звернення до відповідних підрозділів, підготовку та подання документів.</p><p class="big" style="margin:0">При цьому людина може мати право на декілька видів допомоги внаслідок однієї події, але не завжди знає про всі можливості та вимоги для їх отримання.</p></div>
+  <div class="box bl rise" style="--i:3"><span class="st" style="background:#fff;color:#0b4fd6">Що змінюємо</span><p class="big" style="margin:12px 0 0">Створюємо цифровий інструмент, який допомагає визначити доступні види допомоги, пройти єдиний процес подання та максимально використовувати електронну взаємодію для отримання необхідних даних і документів.</p></div>
+ </div></div>
+</section>
+
+<section class="slide" data-t="Нормативна основа">
+ <header class="band"><div class="in bh"><div><span class="lab">Нормативна основа</span><h2>Реалізація передбачена міськими програмами та порядками надання допомоги</h2></div><span class="bn"></span></div></header>
+ <div class="body"><div class="in g2">
+  <div class="box bl rise" style="--i:1"><p class="sm" style="margin:0 0 8px;opacity:.85">Міська цільова програма</p><h3 style="font-size:clamp(24px,2.4vw,32px);line-height:1.15">«Турбота. Назустріч киянам» на 2025–2027 роки</h3></div>
+  <div class="box rise" style="--i:2"><h3>Нормативні акти, що регламентують види допомоги</h3>
+   <div class="law"><b>Порядок</b><span>надання одноразової матеріальної допомоги постраждалим внаслідок поранення та членам сімей загиблих</span></div>
+   <div class="law"><b>Порядок</b><span>надання матеріальної допомоги у зв'язку з пошкодженням або знищенням житла</span></div>
+   <div class="law"><b>Наказ № 265 від 24.06.2025</b><span>Порядок надання одноразової матеріальної допомоги у зв'язку з тимчасовим відселенням</span></div>
+   <div class="law"><b>Наказ № 264 від 24.06.2025</b><span>Порядок надання щомісячної матеріальної допомоги у зв'язку з тимчасовим відселенням із пошкодженого житла, яке потребує капітального ремонту</span></div>
+  </div>
+ </div></div>
+</section>
+
+<section class="slide" data-t="Запит та учасники проєкту">
+ <header class="band"><div class="in bh"><div><span class="lab">Запит та учасники проєкту</span><h2>Єдиний цифровий процес отримання допомоги на Порталі послуг</h2></div><span class="bn"></span></div></header>
+ <div class="body"><div class="in" style="display:grid;gap:14px">
+  <div class="box rise" style="--i:1"><span class="st b">Запит</span><p class="big" style="margin:10px 0 0">Створити на Порталі послуг єдиний цифровий процес отримання матеріальної допомоги постраждалим внаслідок обстрілів, який враховує різні життєві ситуації, умови отримання допомоги та вимоги нормативних актів.</p></div>
+  <div class="cols c4">
+   <div class="box rise" style="--i:2"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 21h18M5 21V9l7-5 7 5v12M9 21v-6h6v6"/></svg></div><h3>Департамент соціальної та ветеранської політики</h3><p class="mut sm" style="margin:0">Замовник послуг, визначення умов надання допомоги та організація процесу.</p></div>
+   <div class="box rise" style="--i:3"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></div><h3>КП ГІОЦ</h3><p class="mut sm" style="margin:0">Реалізація та цифровізація процесів на Порталі послуг.</p></div>
+   <div class="box rise" style="--i:4"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 14l2 2 4-4"/></svg></div><h3>Районні управління соціального захисту</h3><p class="mut sm" style="margin:0">Опрацювання заяв, перевірка документів та прийняття рішень.</p></div>
+   <div class="box rise" style="--i:5"><div class="ico"><svg viewBox="0 0 24 24"><use href="#lg"/></svg></div><h3>Портал послуг</h3><p class="mut sm" style="margin:0">Єдина точка взаємодії заявника з міськими послугами.</p></div>
+  </div>
+ </div></div>
+</section>
+
+<section class="slide" data-t="Мета проєкту">
+ <header class="band"><div class="in bh"><div><span class="lab">Мета проєкту</span><h2>Чотири цілі одного процесу</h2></div><span class="bn"></span></div></header>
+ <div class="body"><div class="in"><div class="cols c4" id="goals" style="align-items:stretch">
+  <button class="box goal rise" style="--i:1" data-g="0"><b>01</b><h3>Доступність допомоги</h3><p class="mut" style="margin:0">Надати людині можливість зрозуміти, на які види допомоги вона може претендувати.</p></button>
+  <button class="box goal rise" style="--i:2" data-g="1"><b>02</b><h3>Спрощення процесу</h3><p class="mut" style="margin:0">Об'єднати отримання різних видів допомоги в один зрозумілий процес.</p></button>
+  <button class="box goal rise" style="--i:3" data-g="2"><b>03</b><h3>Мінімізація документів</h3><p class="mut" style="margin:0">Використовувати електронну взаємодію для отримання доступних даних і документів.</p></button>
+  <button class="box goal rise" style="--i:4" data-g="3"><b>04</b><h3>Ефективне опрацювання</h3><p class="mut" style="margin:0">Забезпечити структурований процес розгляду заяв та контроль за їх опрацюванням.</p></button>
+  </div>
+  <div class="gviz rise" style="--i:5">
+   <div class="gsteps" id="gsteps"><div data-s="1"><b>1</b>Ідентифікація заявника</div><div data-s="2"><b>2</b>Визначення ситуації</div><div data-s="3"><b>3</b>Визначення доступної допомоги</div><div data-s="4"><b>4</b>Заповнення та подання</div><div data-s="5"><b>5</b>Формування заяв</div><div data-s="6"><b>6</b>Опрацювання</div></div>
+   <div class="gnote" id="gnote"></div>
+  </div>
+ </div></div>
+</section>
+
+<section class="slide" data-t="Які послуги об'єднує комплексна заява">
+ <header class="band"><div class="in bh"><div><span class="lab">Які послуги об'єднує комплексна заява</span><h2>5 видів матеріальної допомоги внаслідок однієї події обстрілу</h2></div><span class="bn"></span></div></header>
+ <div class="body"><div class="in g2">
+  <div class="rise" style="--i:1">
+   <p class="sm mut" style="margin:0 0 10px">Оберіть, що сталося, — побачите, на які види допомоги можна подати заяву.</p>
+   <div class="opts" id="ev"></div>
+   <p class="big" style="margin-top:16px">Заява може бути подана на всі доступні види допомоги одночасно або окремо на кожен вид допомоги — шляхом проходження одного й того самого процесу, залежно від потреб заявника та готовності необхідних документів.</p>
+   <div class="seg" role="group" aria-label="Спосіб подання"><button aria-pressed="true" data-w="0">Одночасно</button><button aria-pressed="false" data-w="1">Окремо</button></div>
+   <div class="way" id="way"></div>
+  </div>
+  <div class="svl rise" style="--i:2" id="svl"></div>
+ </div></div>
+</section>
+
+<section class="slide" data-t="Чому комплексна послуга, а не 5 окремих">
+ <header class="band"><div class="in bh"><div><span class="lab">Чому комплексна послуга, а не 5 окремих?</span><h2>Спільна основа процесу реалізується один раз, а специфічна логіка кожного виду допомоги залишається окремою</h2></div><span class="bn"></span></div></header>
+ <div class="body"><div class="in" style="display:grid;gap:14px">
+  <div class="cmp rise" style="--i:1">
+   <div class="box">
+    <h3>5 окремих послуг</h3><p class="mut sm">5 окремих цифрових процесів</p>
+    <div class="arch five"><div><i>Подання</i><i>Форми</i><i>Перевірки</i><i>Документи</i><i>Опрацювання</i><b>Поранення</b></div><div><i>Подання</i><i>Форми</i><i>Перевірки</i><i>Документи</i><i>Опрацювання</i><b>Загибель</b></div><div><i>Подання</i><i>Форми</i><i>Перевірки</i><i>Документи</i><i>Опрацювання</i><b>Житло</b></div><div><i>Подання</i><i>Форми</i><i>Перевірки</i><i>Документи</i><i>Опрацювання</i><b>Відселення</b></div><div><i>Подання</i><i>Форми</i><i>Перевірки</i><i>Документи</i><i>Опрацювання</i><b>Щомісячна</b></div></div>
+    <ul class="dl sm"><li>Окрема реалізація процесу подання</li><li>Дублювання форм та логіки заповнення</li><li>Повторна реалізація механізмів перевірок</li><li>Окремі механізми роботи з документами</li><li>Дублювання взаємодії заявника та уповноважених осіб</li><li>Окрема підтримка та внесення змін до кожної послуги</li></ul>
+   </div>
+   <div class="box" style="border:2px solid var(--blue)">
+    <h3>1 комплексна послуга</h3><p class="mut sm">Спільна основа + 5 напрямів допомоги</p>
+    <div class="arch one"><div class="base"><i>Єдиний процес подання · спільні форми · перевірки · документи · опрацювання</i></div><div class="tops"><b>Поранення</b><b>Загибель</b><b>Житло</b><b>Відселення</b><b>Щомісячна</b></div></div>
+    <ul class="dl sm"><li>Єдиний процес подання</li><li>Повторне використання спільних форм і компонентів</li><li>Єдині механізми отримання та перевірки даних</li><li>Спільна основа роботи з документами</li><li>Єдиний механізм взаємодії та опрацювання</li><li>Менший обсяг розробки та подальшої підтримки</li></ul>
+   </div>
+  </div>
+  <div class="box bl rise" style="--i:2"><h3>Принцип реалізації: один комплексний процес — п'ять окремих напрямів допомоги</h3><p class="mut" style="margin:0 0 8px">Спільна логіка реалізується один раз. Умови отримання, специфічні дані, документи, перевірки та результати залишаються окремими для кожного виду допомоги.</p><p class="mut" style="margin:0">Об'єднання дозволяє не створювати п'ять окремих цифрових продуктів із повторюваним функціоналом, а використовувати спільну основу процесу з можливістю подальшого розвитку та внесення змін.</p></div>
+ </div></div>
+</section>
+
+<section class="slide" data-t="Як працює комплексний процес">
+ <header class="band"><div class="in bh"><div><span class="lab">Як працює комплексний процес</span><h2>Одна подія обстрілу → комплексна заява → окремі заяви на обрані види допомоги</h2></div><span class="bn"></span></div></header>
+ <div class="body"><div class="in g2 g48">
+  <div class="rise" style="--i:1">
+   <ol class="pr6" id="pr6">
+    <li data-k="1"><b>Ідентифікація заявника</b><span>Авторизація та отримання доступних даних</span></li>
+    <li data-k="2"><b>Визначення ситуації</b><span>Відповіді на питання щодо обставин події, поранення, загибелі, пошкодження житла та інших умов</span></li>
+    <li data-k="3"><b>Визначення доступної допомоги</b><span>Система визначає види допомоги, на які заявник може претендувати, та необхідні документи</span></li>
+    <li data-k="4"><b>Заповнення та подання</b><span>Заявник заповнює дані, додає необхідні документи та обирає види допомоги, на які подає заяву</span></li>
+    <li data-k="5"><b>Формування заяв</b><span>Система формує окремі заяви на обрані види допомоги</span></li>
+    <li data-k="6"><b>Опрацювання</b><span>Кожна заява проходить власний процес перевірки, опрацювання та прийняття рішення</span></li>
+   </ol>
+   <p class="sm mut" style="margin-top:12px">Заяви на різні види допомоги можуть подаватися одночасно або окремо в межах проходження комплексного процесу, залежно від готовності заявника та документів.</p>
+  </div>
+  <div class="rise" style="--i:2">
+   <div class="seg" role="group" aria-label="Чий кабінет"><button aria-pressed="true" data-v="a">Заявник</button><button aria-pressed="false" data-v="o">Уповноважена особа</button></div>
+   <div id="pa"><div class="player" data-demo="shell"></div></div>
+   <div id="po" hidden><div class="player" data-demo="off"></div></div>
+  </div>
+ </div></div>
+</section>
+
+<section class="slide" data-t="Функціональні зміни: AS IS / TO BE">
+ <header class="band"><div class="in bh"><div><span class="lab">Функціональні зміни</span><h2>AS IS / TO BE</h2></div><span class="bn"></span></div></header>
+ <div class="body"><div class="in g2 g11">
+  <div class="ab rise" style="--i:1" id="ab"></div>
+  <div class="reg rise" style="--i:2">
+   <span class="st b">Головне для уповноважених осіб</span>
+   <h3 style="font-size:24px;margin:10px 0 6px">Усі заяви — в одному реєстрі</h3>
+   <p class="mut" style="margin:0 0 14px">Зараз кожен район веде власну таблицю в Excel, щоб відстежувати дублі звернень. Комплексна послуга вносить усі заяви в єдиний реєстр — дублі видно одразу.</p>
+   <div class="xl">
+    <div class="xls"><span style="--k:0">Деснянський.xlsx</span><span style="--k:1">Дарницький.xlsx</span><span style="--k:2">Оболонський.xlsx</span><span style="--k:3">Солом’янський.xlsx</span></div>
+    <div class="xar">→</div>
+    <div class="rg"><b>Єдиний реєстр заяв</b><div class="rr" style="--k:0"><span>Коваленко І. О. · житло</span><em class="ok">Нова</em></div><div class="rr dup"><span>Коваленко І. О. · житло</span><em>Дубль</em></div><div class="rr" style="--k:1"><span>Мельник В. І. · поранення</span><em class="ok">Нова</em></div><div class="rr" style="--k:2"><span>Бондар О. С. · відселення</span><em class="ok">Нова</em></div></div>
+   </div>
+  </div>
+ </div></div>
+</section>
+
+<section class="slide" data-t="Інтеграції">
+ <header class="band"><div class="in bh"><div><span class="lab">Інтеграції</span><h2>У межах реалізації комплексної послуги використовуються наявні інтеграції</h2></div><span class="bn"></span></div></header>
+ <div class="body"><div class="in g2">
+  <div class="hub3 rise" style="--i:1">
+   <div class="core"><svg viewBox="0 0 40 40"><rect width="40" height="40" rx="10" fill="#fff"/><path d="M13 9h5v9.5L25.5 9H32l-8.8 10.6L32.5 31H26l-6.6-8.4-1.4 1.7V31h-5z" fill="#1463ff"/></svg>Комплексна послуга</div>
+   <div class="src3"><b>ІКС «РТГК»</b><span>Отримання інформації про зареєстроване місце проживання.</span></div>
+   <div class="src3"><b>ЄІСС</b><span>Отримання інформації про статус ВПО та відповідні пільгові статуси.</span></div>
+   <div class="src3"><b>Дія Шерінг</b><span>Отримання електронних документів заявника.</span></div>
+  </div>
+  <div class="box rise" style="--i:2"><h3>Результат використання інтеграцій</h3><ul class="dl big"><li>Автоматичне отримання доступних даних.</li><li>Підтвердження відповідних статусів.</li><li>Зменшення кількості документів, які заявник має збирати та подавати самостійно.</li><li>Спрощення процесу подання та опрацювання заяв.</li></ul></div>
+ </div></div>
+</section>
+
+<section class="slide" data-t="Цінність для учасників процесу">
+ <header class="band"><div class="in bh"><div><span class="lab">Цінність для учасників процесу</span><h2>Кожен учасник отримує свою вигоду</h2></div><span class="bn"></span></div></header>
+ <div class="body"><div class="in cols c4" style="align-items:stretch">
+  <div class="box val rise" style="--i:1" data-c="0"><div class="viz vz1"><span class="p">1 процес</span><i class="s1">Подано</i><i class="s2">В роботі</i><i class="s3">Виконано</i></div><h3>Для заявника</h3><ul class="dl sm"><li>Розуміння, на які види допомоги можна претендувати</li><li>Один зрозумілий процес</li><li>Можливість подання онлайн</li><li>Менше документів та повторних дій</li><li>Контроль статусу кожної заяви</li></ul></div>
+  <div class="box val rise" style="--i:2" data-c="1"><div class="viz vz2"><div><i></i><span></span><em>✓</em></div><div><i></i><span></span><em>✓</em></div><div><i></i><span></span><em>✓</em></div></div><h3>Для уповноважених осіб</h3><ul class="dl sm"><li>Структурований процес опрацювання</li><li>Менше ручного внесення даних</li><li>Зменшення повторних перевірок</li><li>Зручна робота з документами</li><li>Контроль заяв та їх статусів</li></ul></div>
+  <div class="box val rise" style="--i:3" data-c="2"><div class="viz vz3"><span style="--h:70%"></span><span style="--h:45%"></span><span style="--h:85%"></span><span style="--h:30%"></span><span style="--h:60%"></span></div><h3>Для Департаменту</h3><ul class="dl sm"><li>Цифровізація процесу надання допомоги</li><li>Контроль проходження заяв</li><li>Структуровані дані щодо звернень</li><li>Можливість аналізу процесу та його вдосконалення</li></ul></div>
+  <div class="box val rise" style="--i:4" data-c="3"><div class="viz vz4"><span class="pa">Папір</span><span class="ar">→</span><span class="on2">Онлайн</span></div><h3>Для міста</h3><ul class="dl sm"><li>Доступність міської допомоги</li><li>Зменшення адміністративного навантаження</li><li>Ефективніша взаємодія з людьми</li><li>Єдиний цифровий підхід до опрацювання звернень</li></ul></div>
+ </div></div>
+</section>
+
+<section class="slide" data-t="Очікувані результати та показники">
+ <header class="band"><div class="in bh"><div><span class="lab">Очікувані результати та показники</span><h2>Основний результат — не кількість поданих заяв, а своєчасне та доступне отримання допомоги людьми, які її потребують</h2></div><span class="bn"></span></div></header>
+ <div class="body"><div class="in g2">
+  <div class="box bl rise quote" style="--i:1">Найкращий результат — відсутність обстрілів та постраждалих. Але якщо така подія сталася, місто має забезпечити максимально зрозумілий шлях до допомоги та можливість ефективного опрацювання звернень.</div>
+  <div class="box rise" style="--i:2"><h3>Показники ефективності процесу</h3>
+   <div class="kpi"><span>Час, необхідний для подання заяви</span><i><span class="gd">↓</span></i></div>
+   <div class="kpi"><span>Кількість документів, які заявник повинен надати самостійно</span><i><span class="gd">↓</span></i></div>
+   <div class="kpi"><span>Частка заяв, поданих онлайн</span><i class="u"><span class="gu">↑</span></i></div>
+   <div class="kpi"><span>Час опрацювання заяв</span><i><span class="gd">↓</span></i></div>
+   <div class="kpi"><span>Кількість заяв, повернутих на доопрацювання</span><i><span class="gd">↓</span></i></div>
+   <div class="kpi"><span>Можливість контролю проходження заяв на кожен вид допомоги</span><i class="u"><span class="gc">✓</span></i></div>
+  </div>
+ </div></div>
+</section>
+
+<section class="slide" data-t="Основні ризики">
+ <header class="band"><div class="in bh"><div><span class="lab">Основні ризики</span><h2>Головний ризик — час: тривале погодження порядків і складне внутрішнє погодження</h2></div><span class="bn"></span></div></header>
+ <div class="body"><div class="in" style="display:grid;gap:14px">
+  <div class="lanes rise" style="--i:1">
+   <div class="ln"><span class="lt">Погодження порядків</span><div class="lb"><i class="ap"></i></div></div>
+   <div class="ln"><span class="lt">Спільна основа процесу</span><div class="lb"><i class="dv1"></i></div></div>
+   <div class="ln"><span class="lt">Логіка кожного виду допомоги</span><div class="lb"><i class="wt"></i><i class="dv2"></i></div></div>
+   <p class="sm mut" style="margin:4px 0 0">Спільну основу можна розробляти вже зараз. Логіку кожного виду допомоги — лише після погодження його порядку.</p>
+  </div>
+  <div class="tw rise" style="--i:2"><table class="rk"><thead><tr><th>Ризик</th><th>Що може вплинути</th><th>Як зменшуємо</th></tr></thead><tbody>
+   <tr><td>Тривале погодження порядків надання допомоги</td><td>Без затверджених умов, критеріїв і переліків документів не можна завершити логіку видів допомоги; запуск зсувається</td><td>Спільну основу процесу розробляємо паралельно; логіку кожного виду — у міру погодження його порядку</td></tr>
+   <tr><td>Відкладений запуск</td><td>Тривалі внутрішні процедури погодження на етапі розробки збільшують строки реалізації. Люди довше звертаються паперово, навантаження на районні управління зберігається</td><td>Узгоджений графік робіт і визначені строки погодження рішень у межах проєкту</td></tr>
+  </tbody></table></div>
+ </div></div>
+</section>
+
+<section class="slide" data-t="План подальших робіт">
+ <header class="band"><div class="in bh"><div><span class="lab">План подальших робіт</span><h2>Від юстування порядків до запуску</h2></div><span class="bn"></span></div></header>
+ <div class="body"><div class="in">
+  <div class="tl3">
+   <div class="fill"></div>
+   <div class="stg rise" style="--i:1"><b>01</b><h3>Юстування нормативних актів</h3><ul class="dl sm"><li>Перевірка положень чинних порядків на відповідність реалізованим сценаріям.</li><li>Узгодження критеріїв отримання допомоги, переліків документів та умов.</li><li>Визначення необхідних змін до нормативних актів.</li></ul></div>
+   <div class="stg rise" style="--i:2"><b>02</b><h3>Погодження фінальних редакцій</h3><ul class="dl sm"><li>Узгодження змін із замовником.</li><li>Формування остаточних редакцій порядків.</li><li>Погодження та затвердження нормативних актів.</li></ul></div>
+   <div class="stg rise" style="--i:3"><b>03</b><h3>Підготовка до запуску</h3><ul class="dl sm"><li>Перевірка відповідності реалізованої функціональності погодженим порядкам.</li><li>Перевірка готовності процесу.</li><li>Підготовка до запуску / подальшого використання.</li></ul></div>
+  </div>
+  <div class="box bl rise" style="--i:4;margin-top:16px"><b>Ключовий результат:</b> фінальні нормативні акти узгоджені з реалізованими сценаріями надання допомоги.</div>
+ </div></div>
+</section>
+
+<section class="slide full" data-t="Підсумок" data-sec="1">
+ <div class="in hero">
+  <div class="rise" style="--i:0">
+   <span class="lab">Підсумок</span>
+   <h1 style="font-size:clamp(30px,4vw,50px)">Місто має спрощувати шлях до допомоги, а не змушувати людей шукати його самостійно</h1>
+   <p class="sub">Комплексна послуга об'єднує п'ять видів матеріальної допомоги в один зрозумілий цифровий процес.</p>
+  </div>
+  <div class="toc2 rise" style="--i:2">
+   <div style="display:block"><b>Для людини</b><br>Можливість зрозуміти, на яку допомогу вона може претендувати, та подати заяви без зайвого пошуку інформації й повторних дій.</div>
+   <div style="display:block"><b>Для працівників</b><br>Структурований процес опрацювання заяв, зменшення повторних операцій та контроль проходження кожного звернення.</div>
+   <div style="display:block"><b>Для міста</b><br>Доступніша допомога, ефективніша взаємодія з постраждалими та єдиний цифровий процес.</div>
+  </div>
+ </div>
+</section>
+
+</main>
+
+<script>
+{
+const deck=document.getElementById('deck');
+const slides=[...deck.querySelectorAll('.slide')];
+const N=slides.length;
+slides.forEach((x,i)=>{const b=x.querySelector('.bn');if(b)b.textContent=String(i+1).padStart(2,'0')});
+let cur=-1;
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const go=i=>{i=Math.max(0,Math.min(N-1,i));slides[i].scrollIntoView({behavior:RM?'auto':'smooth',inline:'start',block:'nearest'})};
+const hooks={};
+const setCur=i=>{
+  if(i===cur)return;
+  cur=i;
+  slides.forEach((s,k)=>s.classList.toggle('on',k===i));
+  document.getElementById('cnt').textContent=(i+1)+' / '+N;
+  document.getElementById('ttl').textContent=slides[i].dataset.t;
+  document.getElementById('prog').style.width=((i+1)/N*100)+'%';
+  try{history.replaceState(null,'','#slide-'+(i+1))}catch(e){}
+  const h=hooks[slides[i].dataset.t];if(h)h();
+  runPlayers(i);
+};
+const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting&&e.intersectionRatio>=.6)setCur(slides.indexOf(e.target))})},{root:deck,threshold:[.6]});
+slides.forEach(s=>io.observe(s));
+document.getElementById('prev').onclick=()=>go(cur-1);
+document.getElementById('next').onclick=()=>go(cur+1);
+document.addEventListener('keydown',e=>{
+  if(e.target.closest&&e.target.closest('input,textarea'))return;
+  if(e.key==='ArrowRight'||e.key==='PageDown'){e.preventDefault();go(cur+1)}
+  if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();go(cur-1)}
+  if(e.key==='Home')go(0);
+  if(e.key==='End')go(N-1);
+  if(e.key==='Escape')toggleOv(false);
+});
+const byTitle=t=>slides.findIndex(s=>s.dataset.t===t);
+document.querySelectorAll('[data-goto]').forEach(b=>b.onclick=()=>go(byTitle(b.dataset.goto)));
+const ov=document.getElementById('ov'),ovb=document.getElementById('ovb');
+document.getElementById('ovg').innerHTML=slides.map((s,i)=>'<button data-i="'+i+'"'+(s.dataset.sec?' class="sec"':'')+'><span>'+(i+1)+'</span>'+esc(s.dataset.t)+'</button>').join('');
+const toggleOv=v=>{ov.classList.toggle('open',v);ovb.setAttribute('aria-expanded',v)};
+ovb.onclick=()=>toggleOv(!ov.classList.contains('open'));
+ov.onclick=e=>{const b=e.target.closest('button');if(b){toggleOv(false);go(+b.dataset.i)}};
+const fromHash=()=>{const m=location.hash.match(/^#slide-(\d+)$/);if(m){const i=+m[1]-1;if(i>=0&&i<N)slides[i].scrollIntoView({inline:'start',block:'nearest'})}};
+addEventListener('hashchange',fromHash);
+fromHash();
+setTimeout(()=>{if(cur<0)setCur(Math.round(deck.scrollLeft/deck.clientWidth)||0)},400);
+
+/* ===== auto-playing demos ===== */
+const H=t=>'<div class="ph"><svg><use href="#lg"/></svg><b>'+t+'</b><span style="flex:1"></span><span class="av">РК</span></div>';
+const S=(t,inner)=>H(t)+'<div class="pg">'+inner+'</div>';
+const O=(id,t,sm,r)=>'<div class="o" id="'+id+'"><span class="cb'+(r?' r':'')+'"></span><div><b>'+t+'</b>'+(sm?'<small>'+sm+'</small>':'')+'</div></div>';
+const L=(id,t,sm,right)=>'<div class="o"'+(id?' id="'+id+'"':'')+'><div style="flex:1"><b>'+t+'</b>'+(sm?'<small>'+sm+'</small>':'')+'</div>'+(right||'')+'</div>';
+const F=(id,l,v)=>'<div class="f" id="'+id+'"><label>'+l+'</label><div class="v">'+(v||'')+'</div></div>';
+const R=(id,t,r)=>'<div class="rw" id="'+id+'"><span class="ic"></span><span>'+t+'</span><span class="r">'+(r||'')+'</span></div>';
+const B=(id,t,o)=>'<button class="b'+(o?' o2':'')+'" id="'+id+'" tabindex="-1">'+t+'</button>';
+const ST=(c,t)=>'<span class="st '+c+'">'+t+'</span>';
+const AP=(id,t,amt,st,src)=>'<div class="app hid" id="'+id+'"><b>'+t+'</b><span class="amt2">'+(amt||'')+'</span><span class="src">'+st+(src?' · '+src:'')+'</span></div>';
+const TABS6=['Заклад','Харчування','ГПД','Учнівський','Заяви','Послуги'];
+const KC=(k,body)=>L('', 'Софія Калинець','9 років · Школа № 155, 3-Б клас',ST('g','Дані підтверджено'))+'<div class="tb">'+TABS6.map((t,i)=>'<span id="t'+i+'"'+(i===k?' class="a"':'')+'>'+t+'</span>').join('')+'</div><div class="pc">'+body+'</div>';
+const KIDBODY=[
+ R('','Заклад','Школа № 155').replace('class="rw"','class="rw ok"')+R('','Клас','3-Б').replace('class="rw"','class="rw ok"')+'<div class="crumb">Дані з ІКС «Освіта»</div>',
+ L('','Сніданок','',ST('g','Безкоштовно'))+L('','Дієтичне харчування','',ST('b','Передано до школи'))+L('','Другий сніданок на ГПД','Меню з API харчування',ST('a','Оплатити період')),
+ L('','Група продовженого дня','Школа № 155 · 3-Б',ST('b','Заява на розгляді')),
+ L('','Учнівський квиток','Дійсний до 31.08.2027',ST('g','Активний')),
+ L('','Заява на ГПД','12.11.2026',ST('b','На розгляді'))+L('','Переведення до іншої школи','01.09.2026',ST('g','Виконано')),
+ '<b>Послуги для вас · Вашим дітям</b>'+L('','Заява на ГПД','',ST('b','Подати'))+L('','Дієтичне харчування','',ST('b','Повідомити'))
+];
+const DEMOS={
+shell:{u:'Допомога після обстрілу',s:[
+ {c:'Заявник обирає подію',h:S('Допомога після обстрілу','<div class="crumb">Мої послуги › Допомога після обстрілу</div><h4>Оберіть подію</h4>'+O('e1','Обстріл 14.11.2026','Дарницький район',1)+O('e2','Обстріл 02.11.2026','Солом’янський район',1)+B('nx','Далі')),a:[['wait',500],['check','#e1'],['click','#nx']]},
+ {c:'Зазначає обставини, що виникли',h:S('Допомога після обстрілу','<h4>Які обставини виникли?</h4><div class="crumb">Можна обрати кілька</div>'+O('o1','Поранення')+O('o2','Загибель члена сім’ї')+O('o3','Пошкодження або знищення житла')+O('o4','Необхідність тимчасового переселення')+B('nx','Далі')),a:[['check','#o3'],['check','#o4'],['click','#nx']]},
+ {c:'Система перевіряє дані в реєстрах',h:S('Допомога після обстрілу','<h4>Перевіряємо дані</h4><div class="pc">'+R('r1','Адреса реєстрації','РТГК ✓')+R('r2','Подія та адреса пошкодження','підтверджено')+R('r3','Склад сім’ї','підтверджено')+'</div><div class="pc hid" id="res"><b>Можливі види допомоги: 2</b><div class="crumb">Пошкодження або знищення житла · Тимчасове переселення</div></div>'),a:[['ok','#r1'],['ok','#r2'],['ok','#r3'],['show','#res'],['wait',900]]},
+ {c:'Уточнення й документи для кожного виду допомоги',h:S('Допомога після обстрілу','<h4>Уточнення та документи</h4><div class="pc"><b>Пошкодження або знищення житла</b>'+L('up','Документ про пошкодження житла','<span id="ds">Не завантажено</span>')+B('later','Додати пізніше',1)+'</div><div class="pc"><b>Тимчасове переселення</b>'+F('ad','Адреса тимчасового проживання')+'</div>'+B('sub','Подати')),a:[['move','#up'],['click','#later'],['html','#ds','Додам пізніше'],['type','#ad','м. Київ, Оболонський район'],['click','#sub']]},
+ {c:'Окрема заява на кожен вид допомоги',h:S('Допомога після обстрілу','<h4>Заяви сформовано</h4>'+AP('a1','Допомога у зв’язку з пошкодженням житла','',ST('a','Очікує документ'),'Заява № 2041')+AP('a2','Допомога на тимчасове переселення','40 000 грн',ST('b','Подано'),'Заява № 2042')+'<div class="pc hid" id="nt" style="background:var(--bluesoft)"><b>Відсутність документа не блокує інші заяви</b><div class="crumb">Кожна заява має власний статус і опрацьовується окремо</div></div>'),a:[['show','#a1'],['show','#a2'],['show','#nt'],['wait',1800]]}
+]},
+off:{u:'Кабінет уповноваженої особи',s:[
+ {c:'Заяви, що потребують опрацювання',h:S('Кабінет уповноваженої особи','<h4>Заяви на опрацювання</h4>'+L('q1','Коваленко Олена','Тимчасове переселення · строк 2 дні',ST('b','Нова'))+L('q2','Мельник Андрій','Пошкодження житла · строк 5 днів',ST('a','Запит документа'))+L('q3','Шевчук Ірина','Поранення · строк 1 день',ST('g','Рішення готове'))),a:[['wait',600],['click','#q1']]},
+ {c:'Дані заявника, перевірки та документи',h:S('Кабінет уповноваженої особи','<h4>Коваленко Олена</h4><div class="crumb">Тимчасове переселення · строк опрацювання 2 дні</div><div class="pc"><b>Результати перевірок</b>'+R('c1','Адреса реєстрації','РТГК')+R('c2','Подія','підтверджено')+R('c3','Склад сім’ї','підтверджено')+'</div><div class="pc hid" id="dc"><b>Документи</b><div class="crumb">Заява · адреса тимчасового проживання</div><div class="crumb">Документ про пошкодження житла — не надано</div></div>'),a:[['ok','#c1'],['ok','#c2'],['ok','#c3'],['show','#dc'],['wait',900]]},
+ {c:'Запит додаткового документа',h:S('Кабінет уповноваженої особи','<h4>Коваленко Олена</h4><div class="pc"><b>Запит документа</b>'+F('msg','Повідомлення заявнику')+B('snd','Надіслати')+'</div><div class="pc"><b>Статус заяви</b><span id="sts">'+ST('b','На розгляді')+'</span></div>'),a:[['type','#msg','Додайте документ про пошкодження житла'],['click','#snd'],['html','#sts',ST('a','Запит документа')],['wait',900]]},
+ {c:'Рішення і підпис КЕП',h:S('Кабінет уповноваженої особи','<h4>Мельник Андрій</h4><div class="crumb">Тимчасове переселення · строк 3 дні</div>'+F('dec','Рішення')+B('kep','Підписати КЕП')+'<div class="pc">'+R('sg','Підписання КЕП','готово')+'</div><div class="pc hid" id="fin" style="background:var(--greensoft)"><b>Рішення підписано</b><div class="crumb">Заявник отримає повідомлення в кабінеті</div></div>'),a:[['type','#dec','Призначити допомогу на тимчасове переселення — 40 000 грн'],['click','#kep'],['ok','#sg'],['show','#fin'],['wait',1500]]}
+]},
+add:{u:'Мій профіль',s:[
+ {c:'Профіль: блок «Дані про дітей»',h:S('Мій профіль','<h4>Мій профіль</h4><div class="pc"><b>Особисті дані</b><div class="crumb">Калинець Роман Васильович · дані підтверджено</div></div><div class="pc"><b>Дані про дітей</b>'+L('','Калинець Іван Романович','Свідоцтво підтверджено через Дію')+B('add','+ Додати дитину')+'</div>'),a:[['wait',500],['click','#add']]},
+ {c:'Свідоцтво про народження через Дію',h:S('Мій профіль','<h4>Мій профіль</h4><div class="mod"><div class="pc"><b>Додати дитину</b>'+B('dia','Отримати свідоцтво через Дію')+'<div class="crumb">Або внести дані вручну — альтернативний сценарій</div>'+R('dr','Очікуємо підтвердження в Дії','отримано')+'<div class="hid" id="got">'+O('gc','Калинець Софія Романівна','Дата народження 12.03.2017')+'</div><div class="hid" id="cfw">'+B('cf','Підтвердити')+'</div></div></div>'),a:[['click','#dia'],['ok','#dr'],['show','#got'],['check','#gc'],['show','#cfw'],['click','#cf']]},
+ {c:'Портал шукає заклад і статуси дитини',h:S('Мій профіль','<h4>Шукаємо дані дитини</h4><div class="pc">'+R('z1','СЕЗ ЗДО','не відвідує ЗДО')+R('z2','ІКС «Освіта»','Школа № 155, 3-Б')+R('z3','ЄІССС','статусів немає')+'</div><div class="crumb">Якщо дані не знайдено — внесення чи уточнення вручну</div>'),a:[['ok','#z1'],['ok','#z2'],['ok','#z3'],['wait',700]]},
+ {c:'Картка готова, кабінет пропонує послуги',h:S('Мій профіль','<h4>Дані про дітей</h4>'+L('','Калинець Іван Романович','ЗДО № 312')+'<div class="hid" id="nk">'+L('','Калинець Софія Романівна','Школа № 155 · 3-Б клас',ST('g','Додано'))+'</div><div class="pc hid" id="of" style="background:var(--bluesoft)"><b>Послуги для вас · Вашим дітям</b><div class="crumb">Заява на ГПД · Дієтичне харчування · Учнівський квиток</div></div>'),a:[['show','#nk'],['show','#of'],['wait',1800]]}
+]},
+cab:{u:'Мої діти',s:[
+ {c:'Усі діти родини в одному кабінеті',h:S('Мої діти','<h4>Мої діти</h4>'+L('k1','Іван Калинець','5 років · ЗДО № 312',ST('a','Рахунок 1 240 грн'))+L('k2','Софія Калинець','9 років · Школа № 155, 3-Б',ST('b','ГПД на розгляді'))+'<div class="pc" style="background:var(--bluesoft)"><b>Послуги для вас · Вашим дітям</b><div class="crumb">3 послуги доступні</div></div>'),a:[['wait',700],['click','#k2']]}
+].concat(TABS6.map((t,i)=>({c:'Картка дитини: '+t.toLowerCase(),h:S('Мої діти',KC(i,KIDBODY[i])),a:i<5?[['wait',1000],['click','#t'+(i+1)]]:[['wait',1600]]})))},
+daily:{u:'Мої діти · Харчування',s:[
+ {c:'Перегляд і оплата харчування',h:S('Мої діти','<h4>Іван · харчування</h4><div class="pc">'+L('','Листопад','ЗДО № 312','<b>1 240 грн</b>')+L('','Жовтень','',ST('g','Сплачено'))+B('pay','Оплатити')+'</div>'),a:[['wait',600],['click','#pay']]},
+ {c:'Оплата в кілька кліків',h:S('Оплата','<h4>Оплата харчування</h4><div class="pc"><div class="crumb">ЗДО № 312 · листопад</div><b style="font-size:22px">1 240 грн</b>'+F('cn','Картка')+B('pp','Сплатити')+R('ps','Обробка платежу','Сплачено')+'</div>'),a:[['type','#cn','•••• •••• •••• 4417'],['click','#pp'],['ok','#ps'],['wait',800]]},
+ {c:'Заява щодо харчування',h:S('Мої діти','<h4>Софія · дієтичне харчування</h4><div class="crumb">Ознака передається до ІКС «Освіта» один раз</div>'+O('d1','Потрібне дієтичне харчування')+F('dn','Уточнення')+B('ds','Надіслати')+'<div class="pc hid" id="dok" style="background:var(--greensoft)"><b>Передано до школи</b></div>'),a:[['check','#d1'],['type','#dn','Без лактози'],['click','#ds'],['show','#dok'],['wait',800]]},
+ {c:'Оформлення учнівського квитка',h:S('Мої діти','<h4>Софія · учнівський квиток</h4><div class="pc">'+O('ph','Фото дитини','<span id="phs">Не завантажено</span>')+B('ord','Оформити')+R('mo','Модерація фото школою','погоджено')+'</div>'),a:[['check','#ph'],['html','#phs','photo.jpg · 1,2 МБ'],['click','#ord'],['ok','#mo'],['wait',1500]]}
+]},
+gpd:{u:'Заява на ГПД',s:[
+ {c:'Дані підставлено з картки дитини',h:S('Заява на ГПД','<h4>Заява на групу продовженого дня</h4>'+F('g1','Дитина')+F('g2','Школа, клас')+F('g3','Навчальний рік')),a:[['fill','#g1','Калинець Софія Романівна'],['fill','#g2','Школа № 155, 3-Б'],['fill','#g3','2026/2027'],['wait',900]]},
+ {c:'Уточнення даних',h:S('Заява на ГПД','<h4>Уточнення</h4>'+F('g4','Перебування в ГПД до')+F('g5','Хто забирає дитину')+B('nx','Далі')),a:[['type','#g4','17:00'],['type','#g5','Калинець Роман Васильович'],['click','#nx']]},
+ {c:'Завантаження документів (за потреби)',h:S('Заява на ГПД','<h4>Документи</h4><div class="pc"><b>Додатковий документ</b><div class="bar" id="br"><b></b></div><span class="crumb" id="bs">Завантаження…</span></div>'+B('sb','Подати заяву')),a:[['cls','#br','full'],['wait',1300],['html','#bs','Завантажено'],['click','#sb']]},
+ {c:'Повідомлення про хід розгляду',h:S('Заява на ГПД','<h4>Повідомлення</h4><div class="hid" id="n1">'+L('','Заяву передано до школи','12.11 · 10:24',ST('b','Передано'))+'</div><div class="hid" id="n2">'+L('','Заява на розгляді','12.11 · 14:02',ST('a','Розгляд'))+'</div>'),a:[['show','#n1'],['wait',700],['show','#n2'],['wait',900]]},
+ {c:'Результат у картці дитини',h:S('Заява на ГПД','<h4>Результат</h4><div class="pc hid" id="rz" style="background:var(--greensoft)"><b>Заяву на ГПД погоджено</b><div class="crumb">Школа № 155 · 3-Б · з 01.12.2026</div></div>'),a:[['show','#rz'],['wait',1800]]}
+]},
+complex:{u:'Комплексна заява',s:[
+ {c:'Система визначає категорію дитини',h:S('Комплексна заява','<h4>Комплексна заява на соціальні послуги</h4>'+O('ch','Калинець Іван Романович','5 років',1)+'<div class="pc hid" id="cp">'+R('x1','Статус','дитина з інвалідністю · ЄІССС')+R('x2','Вік','5 років')+R('x3','Заклад','ЗДО № 312 · СЕЗ ЗДО')+'</div>'),a:[['check','#ch'],['show','#cp'],['ok','#x1'],['ok','#x2'],['ok','#x3'],['wait',700]]},
+ {c:'Перелік доступних послуг — батьки обирають',h:S('Комплексна заява','<h4>Доступні послуги</h4><div class="crumb">Оберіть ті, на які бажаєте подати заяву</div>'+O('v1','Реабілітаційні послуги')+O('v2','Соціальний транспорт')+O('v3','Тимчасовий відпочинок у «Ялинці»')+O('v4','Денний догляд')+B('nx','Далі')),a:[['check','#v1'],['check','#v2'],['check','#v3'],['click','#nx']]},
+ {c:'Відомості для соціального транспорту',h:S('Комплексна заява','<h4>Соціальний транспорт</h4>'+F('t1','Адреса')+F('t2','Мета поїздки')+F('t3','Дата поїздки')+O('t4','Потрібен супровід')+O('t5','Використовується крісло колісне')+B('nx','Далі')),a:[['type','#t1','м. Київ, Дарницький район'],['type','#t2','Курс реабілітації'],['type','#t3','щопонеділка з 01.12.2026'],['check','#t4'],['check','#t5'],['click','#nx']]},
+ {c:'Комплексне подання',h:S('Комплексна заява','<h4>Перевірте подання</h4><div class="pc">'+R('y1','Реабілітаційні послуги','готово')+R('y2','Соціальний транспорт','готово')+R('y3','Відпочинок у «Ялинці»','готово')+'</div>'+B('go','Подати комплексну заяву')),a:[['ok','#y1'],['ok','#y2'],['ok','#y3'],['click','#go']]},
+ {c:'Окремі заяви передано надавачам',h:S('Комплексна заява','<h4>Заяви передано</h4>'+AP('w1','Реабілітаційні послуги','',ST('b','Передано'),'Центр реабілітації')+AP('w2','Соціальний транспорт','',ST('b','Передано'),'Терцентр / центр реабілітації')+AP('w3','Відпочинок у «Ялинці»','',ST('b','Передано'),'Санаторій «Ялинка»')+'<div class="crumb hid" id="wn">Кожна заява опрацьовується незалежно</div>'),a:[['show','#w1'],['show','#w2'],['show','#w3'],['show','#wn'],['wait',1800]]}
+]},
+prov:{u:'Кабінет надавача',s:[
+ {c:'Заява надходить до відповідального підрозділу',h:S('Центр реабілітації','<h4>Нові заяви</h4>'+L('p1','Калинець Іван, 5 років','Реабілітаційні послуги · комплексна заява',ST('b','Нова'))+L('','Петренко Марія, 7 років','Реабілітаційні послуги',ST('a','Уточнення'))),a:[['wait',600],['click','#p1']]},
+ {c:'Перевірка відомостей',h:S('Центр реабілітації','<h4>Калинець Іван</h4><div class="pc">'+R('k1','Статус дитини','ЄІССС')+R('k2','Відомості заявника','повні')+R('k3','Документи','є')+'</div>'+B('acc','Прийняти')+B('cl','Запитати уточнення',1)),a:[['ok','#k1'],['ok','#k2'],['ok','#k3'],['click','#acc']]},
+ {c:'Графік і черга',h:S('Центр реабілітації','<h4>Графік на тиждень 01.12</h4><div class="wk"><span class="hd">Пн</span><span class="hd">Вт</span><span class="hd">Ср</span><span class="hd">Чт</span><span class="hd">Пт</span><span id="sl">10:00</span><span class="bz">10:00</span><span class="bz">10:00</span><span>10:00</span><span class="bz">10:00</span><span class="bz">12:00</span><span>12:00</span><span class="bz">12:00</span><span class="bz">12:00</span><span>12:00</span></div><div class="pc"><b>Статус</b><span id="ss">'+ST('b','Прийнято')+'</span><div class="crumb">Наступні в черзі: 4 дитини</div></div>'),a:[['click','#sl'],['cls','#sl','on'],['html','#ss',ST('g','У графіку · Пн 10:00')],['wait',1000]]},
+ {c:'Фіксація фактичного надання',h:S('Центр реабілітації','<h4>Калинець Іван · 01.12.2026, 10:00</h4>'+O('fd','Послугу надано')+'<div class="pc hid" id="fx" style="background:var(--greensoft)"><b>Фактичне надання зафіксовано</b><div class="crumb">Дані доступні департаменту</div></div>'),a:[['check','#fd'],['show','#fx'],['wait',1800]]}
+]}
+};
+DEMOS.trans={u:'Комплексна заява · відомості',s:[DEMOS.complex.s[2],
+ {c:'Відомості для відпочинку в «Ялинці»',h:S('Комплексна заява','<h4>Відпочинок у «Ялинці»</h4>'+F('j1','Бажаний період заїзду')+O('j2','Потрібен супровід')+'<div class="pc"><b>Умови та документи</b><div class="crumb">Система показує умови надання й перелік документів для кожної послуги</div></div>'+B('nx','Далі')),a:[['type','#j1','грудень 2026'],['check','#j2'],['click','#nx']]},
+ {c:'Для кожної послуги — свої відомості',h:S('Комплексна заява','<h4>Відомості заповнено</h4><div class="pc">'+R('q1','Соціальний транспорт','адреса, мета, дата, супровід')+R('q2','Відпочинок у «Ялинці»','період, супровід')+R('q3','Реабілітаційні послуги','дані з картки')+'</div>'),a:[['ok','#q1'],['ok','#q2'],['ok','#q3'],['wait',1500]]}
+]};
+
+/* ===== portal-faithful demos (shelling) ===== */
+const KLOGO='<svg viewBox="0 0 30 34"><path d="M1 1h28v23L15 33 1 24z" fill="#fff"/><path d="M8 7h5v8l6-8h6l-7 8.5L25 26h-6l-5-7-1 1.2V26H8z" fill="#0068FF"/></svg>';
+const PT=(u,nav)=>'<div class="pt"><span class="pl">'+KLOGO+'<span><b>ПОРТАЛ ПОСЛУГ</b><small>KYIV DIGITAL</small></span></span><nav>'+(nav===0?'':'<span>Міські послуги</span><span>Часті питання</span>')+'</nav><span class="pu">'+u+'</span></div>';
+const SIDE_A=[['Вхідні повідомлення','3'],['Задачі'],['~Мої задачі'],['Мої послуги'],['~Замовлені послуги','5'],['~Чернетки','',1],['Отримані документи'],['Відомості про мене']];
+const SIDE_O=[['Вхідні повідомлення','99+'],['Задачі'],['~Мої задачі'],['~Очікує підпису'],['~Задачі відділу','4',1],['~Архів моїх задач'],['Мої послуги'],['~Замовлені послуги'],['Отримані документи','68'],['Реєстри'],['Відомості про мене']];
+const SIDE=(items,on,ord)=>'<div class="pside">'+(ord?'<span class="ord">+ Замовити послугу</span>':'')+items.map(x=>{const sub=x[0][0]==='~',t=sub?x[0].slice(1):x[0];const isOn=on?t===on:x[2];return '<div class="'+(sub?'s ':'')+(isOn?'on':'')+'">'+(sub?'':'<span class="ic" style="flex:none;width:18px;height:18px"></span>')+'<span>'+t+'</span>'+(x[1]?'<i>'+x[1]+'</i>':'')+'</div>'}).join('')+'</div>';
+const STL=['Відомості про заявника','Яка подія сталась внаслідок збройної агресії','Поранення','Загибель','Пошкодження житла','Відомості для нарахувань','Документи','Підтвердження умов'];
+const STP=c=>'<div class="pst">'+STL.map((t,i)=>'<div class="'+(i<c?'d':i===c?'c':'')+'"><b>'+(i+1)+'</b>'+t+'</div>').join('')+'</div><div class="pcnt">'+c+'/8 Кроків завершено</div>';
+const TTL='Подання заяви на матеріальну допомогу постраждалим в результаті обстрілів, спричинених збройною агресією Російської Федерації проти України';
+const APG=(c,inner)=>PT('Ірина К.')+'<div class="pcab">'+SIDE(SIDE_A)+'<div class="pmain pp"><div class="pcr"><u>Мої задачі</u> ›</div><h1 class="ph1">'+TTL+'</h1>'+(c>=0?STP(c):'')+inner+'</div></div>';
+const PF=(id,l,v,lk)=>'<div class="f'+(lk?' lk':'')+'" id="'+id+'"><label>'+l+'</label><div class="v">'+(v||'')+'</div></div>';
+const PO=(id,t,r)=>'<div class="o" id="'+id+'"><span class="cb'+(r?' r':'')+'"></span><div><b>'+t+'</b></div></div>';
+const NAV2='<div class="pbtns"><button class="pbo" tabindex="-1">Назад</button><button class="pbb" id="nx" tabindex="-1">Продовжити</button></div>';
+const OPG=(inner,on)=>PT('Петренко О. В. <i>· уповноважена особа</i>')+'<div class="pcab">'+SIDE(SIDE_O,on,1)+'<div class="pmain pp">'+inner+'</div></div>';
+const ROWS=[['МД-05112026-188','Одноразова допомога у зв’язку з пораненням','Бондар О. С.','1'],['МД-03112026-105','Щомісячна допомога на період відселення','Коваленко І. О.','1'],['МД-03112026-104','Одноразова допомога у зв’язку з відселенням','Коваленко І. О.','1'],['МД-03112026-103','Одноразова допомога членам сім’ї загиблої особи','Коваленко І. О.',''],['МД-21102026-377','Одноразова допомога у зв’язку з пораненням','Шевчук О. П.',''],['МД-14102026-512','Одноразова допомога за пошкоджене житло','Коваленко І. О.','1'],['МД-10102026-102','Одноразова допомога за пошкоджене житло','Мельник В. І.','']];
+Object.assign(DEMOS,{
+shell:{u:'Допомога постраждалим від обстрілів',w:1180,s:[
+ {c:'Авторизація на Порталі послуг',h:PT('',0)+'<div style="background:#F8F9FB;padding:8px 0 60px"><div class="pauth" style="background:#fff"><div><p style="font-weight:600;color:#3A3F47;margin:0 0 22px">Для авторизації виберіть один з доступних методів:</p><div class="pam" id="am1"><i>Дія</i>Дія.Підпис</div><div class="pam"><i class="k">⊸</i>Особистий ключ</div><div class="pam"><i class="k" style="font-size:9px">ID GOV</i></div></div><div style="padding-top:20px"><h3 style="font-weight:500;font-size:22px;margin:0 0 18px">Як це працює</h3><p>Для авторизації вам необхідно підтвердити свою особу.</p></div></div></div>',a:[['wait',500],['click','#am1'],['modal','<div class="pmc"><div class="pspin"></div><b>Очікуємо підтвердження в Дії…</b></div>'],['wait',1300],['unmodal']]},
+ {c:'Відомості про заявника — з профілю, повторно не вводяться',h:APG(0,'<h2 class="ph2">Відомості про заявника</h2><div class="pinfo">Уважно перевірте заповнені дані 👇</div>'+PF('f1','Прізвище, ім’я, по батькові','',1)+PF('f2','РНОКПП','',1)+PF('f3','Електронна пошта','',1)+PF('f4','Номер ID-картки','')+PF('f5','Телефон *','')+NAV2),a:[['fill','#f1','Коваленко Ірина Олексіївна'],['fill','#f2','3045678912'],['fill','#f3','iryna.kovalenko@example.com'],['fill','#f4','004123789'],['type','#f5','+380501234567'],['click','#nx']]},
+ {c:'Заявник обирає події — одна заява на всі',h:APG(1,'<h2 class="ph2">Яка подія сталася внаслідок обстрілу / збройної агресії?</h2><div class="pinfo">Оберіть подію — так ми визначимо, яка допомога вам належить. Можна подати одну заяву на всі події одразу або окремі заяви на кожну подію в різний час 👇</div>'+PO('e1','Отримано поранення')+'<div class="phint hid" id="h1">☝ Може подати особа, яка отримала поранення, або її законний представник</div>'+PO('e2','Загинув член родини')+'<div class="phint hid" id="h2">☝ Може подати член сім’ї загиблої особи</div>'+PO('e3','Моє житло було пошкоджено / зруйновано')+'<div class="phint hid" id="h3">☝ Може подати власник житла, його представник за довіреністю або особа пільгової категорії, зареєстрована в цьому житлі</div><h3 class="ph3">Коли сталась подія</h3>'+PF('d1','Дата *')+'<h3 class="ph3">За якою адресою сталась подія?</h3>'+PF('a1','Район *')+PF('a2','Вулиця *')+PF('a3','Номер будинку *')+NAV2),a:[['check','#e1'],['show','#h1'],['check','#e2'],['show','#h2'],['check','#e3'],['show','#h3'],['type','#d1','12 жовтня 2026'],['fill','#a1','Деснянський'],['fill','#a2','вул. Закревського'],['type','#a3','19, кв. 45'],['click','#nx']]},
+ {c:'Обставини поранення: перелік документів формує система',h:APG(2,'<h2 class="ph2">Обставини поранення</h2><h3 class="ph3" style="margin-top:0">Хто отримав поранення?</h3><div class="phint n">☝ Реєстрацію місця проживання та статус ВПО кожної особи, яка отримала поранення, система перевірить автоматично.</div>'+PO('w1','Я особисто')+'<div style="margin-left:32px">'+PF('w2','Ступінь тяжкості тілесних ушкоджень *')+'<h3 class="ph3">Додайте підтверджуючі документи</h3><p style="font-size:13px;margin:0 0 8px">Довідка медичного закладу про факт отримання травми / поранення та ступінь тяжкості *</p><div class="pdz" id="dz"><u>Завантажте необхідні документи</u><br>або перетягніть їх сюди</div><div class="pfile hid" id="fl"><span>dokument_довідка.pdf</span><span>180 KB</span></div></div>'+PO('w3','Моя дитина')+PO('w4','Інша особа')+PO('w5','У мене немає всіх необхідних документів')+NAV2),a:[['check','#w1'],['fill','#w2','Середньої тяжкості'],['click','#dz'],['show','#fl'],['click','#nx']]},
+ {c:'Пошкодження житла: система визначає всі види допомоги',h:APG(4,'<h2 class="ph2">Пошкодження житла</h2><h3 class="ph3" style="margin-top:0">Чи є Ви власником або співвласником пошкодженого житла?</h3>'+PO('o1','Так, власник',1)+PO('o2','Так, співвласник',1)+PO('o3','Ні',1)+'<h3 class="ph3">Чи належите Ви до однієї з категорій, для яких передбачено підвищений розмір одноразової допомоги?</h3>'+PO('c1','Внутрішньо переміщена особа (ВПО)')+PO('c2','Член багатодітної сім’ї')+'<div class="phint hid" id="ch" style="background:#E3F4EF;color:#007A64">✓ Пільгову категорію підтверджено в ЄІСС</div><h3 class="ph3">Чи потребуєте Ви тимчасового відселення через неможливість проживання в цьому житлі?</h3>'+PO('t1','Так',1)+'<div class="phint hid" id="th">☝ Ви можете отримати одноразову допомогу 40 000 грн у зв’язку з тимчасовим відселенням.</div><h3 class="ph3">Чи бажаєте Ви подати заяву на щомісячну допомогу 20 000 грн на період відселення?</h3>'+PO('m1','Так',1)+NAV2),a:[['check','#o1'],['check','#c2'],['show','#ch'],['check','#t1'],['show','#th'],['check','#m1'],['click','#nx']]},
+ {c:'Відомості для нарахувань',h:APG(5,'<h2 class="ph2">Відомості для нарахувань</h2><h3 class="ph3" style="margin-top:0">Банківські реквізити</h3>'+PF('ib','Номер IBAN, на який буде перераховано допомогу *')+'<div class="phint n">☝ <b>Що таке IBAN?</b> IBAN — це міжнародний номер банківського рахунку. Складається з літер UA та 27 цифр.</div>'+NAV2),a:[['type','#ib','UA21 3223 1300 0002 6007 2335 6600 1'],['click','#nx']]},
+ {c:'Документи: паспорт з Дії, решта — з реєстрів і кроків',h:APG(6,'<h2 class="ph2">Документи</h2><div class="pinfo">Тут додаються документи, спільні для всіх видів допомоги у Вашій заяві. Кожен документ подається один раз. 👇</div><h3 class="ph3">Паспорт громадянина України *</h3><p style="margin:0 0 12px">Поділіться через Дію — одним підтвердженням передасте всі потрібні документи.</p><button class="pbb" id="sh" tabindex="-1" style="width:360px">Поділитися через Дію</button><div class="pchk hid" id="pp"><span style="color:#007A64">✓ Паспорт отримано з Дії</span></div><div class="hid" id="tb"><h3 class="ph3">Уже отримано та додано до заяви</h3><table class="ptab" style="max-width:800px"><tr><th>Статус</th><th>Документ / відомості</th><th>Джерело</th></tr><tr><td><span class="sp1 g">Додано</span></td><td>Реєстрація у Києві / статус ВПО</td><td>РТГК, ЄІСС — перевірено</td></tr><tr><td><span class="sp1 g">Додано</span></td><td>Пільговий статус: член багатодітної сім’ї</td><td>ЄІСС — перевірено</td></tr><tr><td><span class="sp1 g">Додано</span></td><td>Довідка медичного закладу про факт поранення</td><td>Крок «Поранення»</td></tr><tr><td><span class="sp1 g">Додано</span></td><td>Витяг ДРРП, довідка ОСББ, акт комісії ТЕБ та НС</td><td>Крок «Пошкодження житла»</td></tr><tr><td><span class="sp1 g">Додано</span></td><td>IBAN для нарахування допомоги</td><td>Крок «Відомості для нарахувань»</td></tr></table></div>'+NAV2),a:[['click','#sh'],['modal','<div class="pmc"><div class="pspin"></div><b>Підтвердіть передачу документа в Дії</b></div>'],['wait',1200],['unmodal'],['show','#pp'],['show','#tb'],['wait',600],['click','#nx']]},
+ {c:'Перегляд і підписання: одна заява за подією',h:APG(-1,'<h2 class="ph2">Перегляд і підписання заяви</h2><div class="phint n" style="max-width:760px">☝ Система сформувала заяву за всіма обраними подіями. Після підписання заява буде надіслана на розгляд, а на кожен вид допомоги буде сформовано окрему заяву.</div><div class="pdtb"><span>Заява.pdf · 1 з 1</span><span>100%</span></div><div class="pdoc"><div class="pdpg"><h6>ЗАЯВА № МД-26112026-024</h6><p style="text-align:center;margin:0 0 12px">про надання матеріальної допомоги постраждалим в результаті обстрілів</p><h5>Заявник</h5><dl><dt>ПІБ</dt><dd>Коваленко Ірина Олексіївна</dd><dt>РНОКПП</dt><dd>3045678912</dd></dl><h5>Подія</h5><dl><dt>Дата обстрілу</dt><dd>12.10.2026</dd><dt>Адреса</dt><dd>м. Київ, Деснянський район, вул. Закревського, буд. 19, кв. 45</dd><dt>Що сталося</dt><dd>Поранення; загибель члена родини; пошкодження житла</dd></dl><h5 id="vd">Види допомоги, на які подається заява</h5><dl><dt>Поранення</dt><dd>Одноразова допомога пораненій особі</dd><dt>Загибель</dt><dd>Одноразова допомога членам сім’ї загиблої особи</dd><dt>Пошкодження житла</dt><dd>За пошкоджене житло 20 000 грн; у зв’язку з відселенням 40 000 грн; щомісячна 20 000 грн</dd></dl></div></div><div class="pbtns"><button class="pbo" tabindex="-1">Назад</button><button class="pbb" id="sg" tabindex="-1">Підписати та надіслати</button></div>'),a:[['move','#vd'],['wait',900],['click','#sg'],['modal','<div class="pmc"><div class="pspin"></div><b>Підписання КЕП…</b></div>'],['wait',1200],['modal','<div class="pmc"><div class="pok"></div><h5>Вітаємо!</h5>Ваша заява була успішно відправлена<button class="pbb" tabindex="-1">До замовлених послуг</button></div>'],['wait',1500],['unmodal']]},
+ {c:'На кожен вид допомоги — окрема заява зі своїм статусом',h:PT('Ірина К.')+'<div class="pcab">'+SIDE(SIDE_A,'Замовлені послуги')+'<div class="pmain pp"><h1 class="pbig">Замовлені послуги</h1><div class="pbar"><span>Оновити</span><span>Колонки</span><span>Рядки</span><span>За статусом Усі</span></div><table class="ptab"><tr><th>Номер заяви</th><th>Послуга</th><th>Статус</th><th>Дата замовлення</th></tr>'+[['5','Щомісячна допомога на період відселення'],['4','Допомога у зв’язку з відселенням, 40 000 грн'],['3','Допомога за пошкоджене житло, 20 000 грн'],['2','Допомога у зв’язку із загибеллю члена родини'],['1','Допомога у зв’язку з пораненням']].map(r=>'<tr class="nw hid" id="r'+r[0]+'"><td>МД-26112026-024/'+r[0]+'</td><td>'+r[1]+'</td><td><span class="sp1">Подано</span></td><td>26.11.2026 17:25</td></tr>').join('')+'<tr><td>КП2-Т30-3С-404-101126</td><td>Подання заяви на отримання документа в БТІ</td><td><span class="sp1">Подано</span></td><td>10.11.2026 15:40</td></tr><tr><td>bib-31-26</td><td>Створення читацького квитка</td><td><span class="sp1 g">Виконано</span></td><td>10.11.2026 13:18</td></tr></table></div></div>',a:[['show','#r1'],['show','#r2'],['show','#r3'],['show','#r4'],['show','#r5'],['wait',2200]]}
+]},
+off:{u:'Кабінет уповноваженої особи',w:1180,s:[
+ {c:'Поточні задачі відділу з кінцевою датою',h:OPG('<h1 class="pbig">Поточні задачі мого відділу</h1><div class="pbar"><span>Оновити</span><span>Колонки</span><span>Рядки</span><span>За датою</span><span>Фільтри</span><span class="sr">Пошук</span></div><table class="ptab"><tr><th>Номер запиту</th><th>Задача</th><th>Назва процесу</th><th>Заявник</th><th>Кінцева дата</th></tr>'+ROWS.map((r,i)=>'<tr'+(r[3]?' class="hl"':'')+' id="q'+i+'"><td>'+r[0]+'</td><td>Розгляд заяви</td><td>'+r[1]+'</td><td>'+r[2]+'</td><td>'+['27.11.2026','02.12.2026','02.12.2026','03.12.2026','20.11.2026','13.11.2026','09.11.2026'][i]+'</td></tr>').join('')+'</table>'),a:[['wait',700],['click','#q1']]},
+ {c:'Розгляд заяви: взяти в роботу',h:OPG('<div class="pcr"><u>Задачі відділу</u> › Розгляд заяви № МД-03112026-105</div><h1 class="ph1" style="font-size:22px">Розгляд заяви № МД-03112026-105</h1><p style="font-size:12px;color:#5A6577;margin:0 0 8px">Статус: <span id="ss">Подано (нова)</span></p><div class="pinfo">Заява очікує розгляду. Візьміть її в роботу, щоб перевірити відомості й ухвалити рішення.</div><button class="pbb" id="tk" tabindex="-1">Взяти в роботу</button><h2 class="ph2" style="margin-top:28px">Відомості про заявника</h2><div class="pcard"><div class="prow"><span>Прізвище, ім’я та по батькові</span>Коваленко Ірина Олексіївна</div><div class="prow"><span>РНОКПП</span>3045678912</div><div class="prow"><span>Зареєстроване місце проживання</span>м. Київ, вул. Закревського, 19, кв. 45</div><div class="prow"><span>Канал подання</span>Портал</div></div><h2 class="ph2">Дані про заяву</h2><div class="pcard"><div class="prow"><span>Вид допомоги</span><b>Щомісячна допомога на період відселення (20 000 грн / міс.)</b></div><div class="prow"><span>Дата події</span>12.10.2026</div><div class="prow"><span>Інше придатне житло в м. Києві</span>Немає</div><div class="prow"><span>Комплексна заява</span>МД-26112026-024</div></div>','Задачі відділу'),a:[['click','#tk'],['html','#ss','<span class="sp1 b">В роботі</span>'],['wait',600],['move','.pcard + .ph2'],['wait',900]]},
+ {c:'Перевірки в реєстрах і на дублі',h:OPG('<h2 class="ph2">Пов’язані заяви</h2><div class="pcard" style="padding-bottom:14px"><p style="font-size:13px">Інші заяви цього заявника за подією.</p><table class="ptab"><tr><th>Номер запиту</th><th>Назва процесу</th><th>Статус</th></tr><tr><td>МД-26112026-024/4</td><td>Допомога у зв’язку з відселенням, 40 000 грн</td><td>Подано (нова)</td></tr><tr><td>МД-26112026-024/3</td><td>Допомога за пошкоджене житло, 20 000 грн</td><td>В роботі</td></tr></table></div><h2 class="ph2">Перевірки в реєстрах і дублі</h2><div class="pcard" style="padding-bottom:14px"><div class="pchk" id="k1"><span class="ic"></span><span>РТГК: м. Київ, вул. Закревського, 19, кв. 45 · дата реєстрації 12.03.2015</span></div><div class="pchk" id="k2"><span class="ic"></span><span>ЄІСС: пільгова категорія — член багатодітної сім’ї</span></div><div class="pchk" id="k3"><span class="ic"></span><span>Дублі: інших заяв на цей вид допомоги за цією подією не знайдено</span></div></div>','Задачі відділу'),a:[['ok','#k1'],['ok','#k2'],['ok','#k3'],['wait',1000]]},
+ {c:'Рішення: сума за видом допомоги, підпис КЕП',h:OPG('<div class="pcr"><u>Задачі відділу</u> › Рішення щодо заяви</div><h1 class="ph1">Рішення щодо заяви</h1><div class="pseg2">'+PO('r1','Схвалено',1)+PO('r2','Відмовлено',1)+PO('r3','На доопрацювання',1)+'</div>'+PF('am','Сума допомоги, грн *')+'<div class="phint n">☝ Сума підставляється за видом допомоги. Змінити — лише з обґрунтуванням.</div>'+PF('ib','Рахунок для виплати (IBAN)')+PF('cm','Коментар')+'<div class="pbtns"><button class="pbb" id="kep" tabindex="-1">Підписати КЕП</button></div>','Задачі відділу'),a:[['check','#r1'],['fill','#am','20 000'],['fill','#ib','UA21 3223 1300 0002 6007 2335 6600 1'],['type','#cm','Підстави підтверджено'],['click','#kep'],['modal','<div class="pmc"><div class="pspin"></div><b>Підписання КЕП…</b></div>'],['wait',1200],['modal','<div class="pmc"><div class="pok"></div><h5>Рішення підписано</h5>Заявник отримає повідомлення</div>'],['wait',1600],['unmodal']]}
+]}
+});
+
+const PLAY_I='<svg viewBox="0 0 16 16"><path d="M4 2l10 6-10 6z" fill="currentColor"/></svg>',PAUSE_I='<svg viewBox="0 0 16 16"><path d="M3 2h4v12H3zM9 2h4v12H9z" fill="currentColor"/></svg>';
+const mkPlayer=(root,d)=>{
+  root.innerHTML='<div class="pchrome"><i></i><i></i><i></i><span class="purl">Портал послуг · '+d.u+'</span></div><div class="pscr"><div class="pview"></div><span class="rip"></span><svg class="pcur" viewBox="0 0 24 24"><path d="M4 2l15 10-6.5 1.4L9 21z" fill="#0f1729" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg><span class="pcapo"></span></div><div class="pctl"><button class="pbtn" aria-label="Пауза">'+PAUSE_I+'</button><div class="psegs">'+d.s.map((x,i)=>'<button class="pseg" data-s="'+i+'" aria-label="Крок '+(i+1)+'"><i><b></b></i></button>').join('')+'</div><span class="pn"></span><button class="pbtn px" aria-label="На весь екран" style="background:var(--soft);color:var(--ink)"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 6V2h4M14 6V2h-4M2 10v4h4M14 10v4h-4"/></svg></button></div>';
+  const scr=root.querySelector('.pscr'),view=root.querySelector('.pview'),cur=root.querySelector('.pcur'),rip=root.querySelector('.rip'),cap=root.querySelector('.pcapo'),btn=root.querySelector('.pbtn'),pn=root.querySelector('.pn');
+  const segs=[...root.querySelectorAll('.pseg b')];
+  let tok=0,paused=false;
+  const sl=(ms,t)=>new Promise((res,rej)=>{let e=0;const tick=()=>{if(t!==tok)return rej(0);if(paused)return setTimeout(tick,100);e+=50;e>=ms?res():setTimeout(tick,50)};setTimeout(tick,0)});
+  const setSeg=(si,f)=>segs.forEach((b,k)=>b.style.width=(k<si?100:k===si?f*100:0)+'%');
+  let y=0,vp=null;
+  const apply=()=>{if(vp)vp.style.transform='scale('+(view.clientWidth/d.w)+') translateY('+(-y)+'px)'};
+  const render=k=>{if(d.w){view.innerHTML='<div class="vp" style="width:'+d.w+'px">'+d.s[k].h+'</div><div class="pmod"></div>';vp=view.firstChild;y=0;apply();requestAnimationFrame(()=>vp&&vp.classList.add('tr'))}else{view.innerHTML=d.s[k].h;view.scrollTop=0}cap.textContent=d.s[k].c;pn.textContent=(k+1)+'/'+d.s.length;root.dispatchEvent(new CustomEvent('scene',{detail:k}))};
+  if(d.w){const ro=new ResizeObserver(apply);ro.observe(view)}
+  const reveal=async(el,t)=>{const vr=view.getBoundingClientRect(),r=el.getBoundingClientRect();if(d.w&&vp.contains(el)){if(r.bottom>vr.bottom-70||r.top<vr.top+20){y=Math.max(0,y+(r.top-vr.top-110)/(view.clientWidth/d.w));apply();await sl(480,t)}return}if(r.bottom>vr.bottom-56||r.top<vr.top){view.scrollTo({top:view.scrollTop+r.top-vr.top-70,behavior:RM?'auto':'smooth'});await sl(450,t)}};
+  const moveTo=async(el,t)=>{await reveal(el,t);const r=el.getBoundingClientRect(),R0=scr.getBoundingClientRect();cur.style.left=(r.left-R0.left+Math.min(r.width/2,46))+'px';cur.style.top=(r.top-R0.top+r.height*.55)+'px';await sl(650,t)};
+  const click=async(el,t)=>{await moveTo(el,t);rip.style.left=cur.style.left;rip.style.top=cur.style.top;rip.classList.remove('go');void rip.offsetWidth;rip.classList.add('go');el.classList.add('pr');await sl(170,t);el.classList.remove('pr');await sl(200,t)};
+  const act=async(a,t)=>{
+    const [k,sel,v]=a;
+    if(k==='wait')return sl(sel,t);
+    if(k==='modal'){const m=view.querySelector('.pmod');m.innerHTML=sel;return sl(300,t)}
+    if(k==='unmodal'){const m=view.querySelector('.pmod');if(m)m.innerHTML='';return sl(200,t)}
+    const el=view.querySelector(sel);if(!el)return;
+    if(k==='move')return moveTo(el,t);
+    if(k==='click')return click(el,t);
+    if(k==='check'){await click(el,t);el.classList.add('on');return sl(250,t)}
+    if(k==='show'){el.classList.add('vis');await reveal(el,t);return sl(380,t)}
+    if(k==='html'){el.innerHTML=v;return sl(300,t)}
+    if(k==='cls'){el.classList.add(v);return sl(200,t)}
+    if(k==='ok'){await reveal(el,t);el.classList.add('load');await sl(650,t);el.classList.remove('load');el.classList.add('ok');return sl(150,t)}
+    if(k==='fill'){await reveal(el,t);el.querySelector('.v').textContent=v;el.classList.add('fl');return sl(380,t)}
+    if(k==='type'){await click(el,t);el.classList.add('foc');const o=el.querySelector('.v');for(const ch of v){o.textContent+=ch;await sl(32,t)}el.classList.remove('foc');return sl(200,t)}
+  };
+  const run=async(from,t)=>{
+    for(;;){
+      for(let k=from;k<d.s.length;k++){
+        render(k);setSeg(k,0);
+        const A=d.s[k].a;
+        await sl(350,t);
+        for(let j=0;j<A.length;j++){await act(A[j],t);setSeg(k,(j+1)/A.length)}
+        await sl(900,t);
+      }
+      from=0;await sl(800,t);
+    }
+  };
+  const start=(k=0)=>{tok++;paused=false;btn.innerHTML=PAUSE_I;btn.setAttribute('aria-label','Пауза');run(k,tok).catch(()=>{})};
+  const stop=()=>{tok++;render(0);setSeg(0,0)};
+  root.querySelector('.px').onclick=()=>{root.classList.toggle('big')};
+  btn.onclick=()=>{paused=!paused;btn.innerHTML=paused?PLAY_I:PAUSE_I;btn.setAttribute('aria-label',paused?'Відтворити':'Пауза')};
+  root.querySelector('.psegs').onclick=e=>{const b=e.target.closest('[data-s]');if(b)start(+b.dataset.s)};
+  render(0);
+  return {start,stop,root};
+};
+const players=[...document.querySelectorAll('[data-demo]')].map(r=>mkPlayer(r,DEMOS[r.dataset.demo]));
+const runPlayers=i=>players.forEach(p=>{p.root.classList.remove('big');if(p.root.closest('[hidden]')){p.stop();return}if(slides[i].contains(p.root))p.start(0);else p.stop()});
+
+/* events → services */
+const EV=[{id:'e1',t:'Отримано поранення'},{id:'e2',t:'Загинув член сім’ї внаслідок поранення'},{id:'e3',t:'Пошкоджено або зруйновано житло'},{id:'e4',t:'Потрібно тимчасово залишити пошкоджене житло'},{id:'e5',t:'Житло непридатне для проживання й потребує капремонту'}];
+const SV=[
+ {t:'Одноразова матеріальна допомога постраждалим внаслідок поранення',p:'Допомога особам, які отримали поранення внаслідок обстрілу. Розмір залежить від тяжкості поранення.',e:'e1'},
+ {t:'Одноразова матеріальна допомога членам сім’ї загиблого',p:'Допомога у разі загибелі члена сім’ї внаслідок поранення, отриманого під час обстрілу.',e:'e2'},
+ {t:'Матеріальна допомога у зв’язку з пошкодженням житла',p:'Одноразова допомога власникам пошкодженого житла відповідно до встановлених умов.',e:'e3'},
+ {t:'Одноразова матеріальна допомога на тимчасове відселення',p:'Допомога у зв’язку з необхідністю тимчасово залишити пошкоджене житло.',e:'e4'},
+ {t:'Щомісячна матеріальна допомога на період тимчасового відселення',p:'Допомога на період, коли житло непридатне для проживання та потребує капітального ремонту.',e:'e5'}];
+const es={e1:false,e2:false,e3:false,e4:false,e5:false};
+const drawEv=()=>{
+  document.getElementById('ev').innerHTML=EV.map(x=>'<label class="opt'+(es[x.id]?' ch':'')+'"><input type="checkbox" data-e="'+x.id+'"'+(es[x.id]?' checked':'')+'><b>'+esc(x.t)+'</b></label>').join('');
+  const any=EV.some(x=>es[x.id]);
+  document.getElementById('svl').innerHTML=SV.map((v,i)=>'<div class="sv'+(any?(es[v.e]?' ok2':' off2'):'')+'"><span class="n">'+(i+1)+'</span><b>'+esc(v.t)+'</b><span class="amt3">'+(any&&es[v.e]?'доступна':'')+'</span><p>'+esc(v.p)+'</p></div>').join('');
+};
+document.getElementById('ev').addEventListener('change',e=>{const c=e.target.closest('[data-e]');if(c){es[c.dataset.e]=c.checked;if(c.dataset.e==='e5'&&c.checked){es.e3=true;es.e4=true}drawEv()}});
+drawEv();
+
+/* process steps synced to demo */
+const pr=[...document.querySelectorAll('#pr6 li')];
+const markStep=k=>pr.forEach(li=>li.classList.toggle('a',+li.dataset.k===k));
+const SMAP=[1,1,2,2,3,4,4,4,5];
+const pa=document.querySelector('#pa .player'),po=document.querySelector('#po .player');
+pa.addEventListener('scene',e=>markStep(SMAP[e.detail]||1));
+po.addEventListener('scene',()=>markStep(6));
+markStep(1);
+document.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{
+  const v=b.dataset.v;
+  document.querySelectorAll('[data-v]').forEach(x=>x.setAttribute('aria-pressed',x===b));
+  document.getElementById('pa').hidden=v!=='a';document.getElementById('po').hidden=v!=='o';
+  players.forEach(p=>{if(p.root===pa||p.root===po){if(p.root.closest('[hidden]'))p.stop();else p.start(0)}});
+});
+
+/* AS IS / TO BE */
+const AB=[['Людина сама шукає, яка допомога їй належить','Система визначає доступну допомогу'],['Окреме звернення на кожен вид','Одна подія — один процес'],['Ті самі дані вносяться повторно','Дані вводяться один раз'],['Папір і особисті візити','Онлайн і дані з реєстрів'],['Excel-таблиця в кожному районі','Єдиний реєстр заяв'],['Складно відстежити звернення','Статус кожної заяви']];
+const ab=document.getElementById('ab');
+ab.innerHTML='<div class="abh"><span>AS IS</span><span></span><span>TO BE</span></div>'+AB.map((r,i)=>'<div class="abr rise" style="--i:'+(i+3)+'"><div class="as">'+esc(r[0])+'</div><div class="ar">→</div><div class="tb2">'+esc(r[1])+'</div></div>').join('');
+document.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-m]').forEach(x=>x.setAttribute('aria-pressed',x===b));ab.className='ab m'+b.dataset.m});
+
+
+document.querySelectorAll('.arch i,.arch b').forEach((x,i)=>x.style.setProperty('--d',i%30));
+/* goals infographic */
+const GL=[[2,3],[1,2,3,4,5],[1,3,4],[5,6]];
+const GN=['Система підказує, на які види допомоги людина може претендувати','Один процес замість окремих звернень до різних підрозділів','Дані з РТГК, ЄІСС і Дія Шерінг замість паперових документів','Окрема заява на кожен вид допомоги, статуси й контроль опрацювання'];
+let gi=0,gauto=true,gt=null;
+const gsel=k=>{gi=k;document.querySelectorAll('#goals [data-g]').forEach(b=>b.classList.toggle('act',+b.dataset.g===k));document.querySelectorAll('#gsteps [data-s]').forEach(d=>d.classList.toggle('hit',GL[k].includes(+d.dataset.s)));document.getElementById('gnote').textContent=GN[k]};
+document.getElementById('goals').onclick=e=>{const b=e.target.closest('[data-g]');if(b){gauto=false;gsel(+b.dataset.g)}};
+gsel(0);
+/* value cards cycling */
+let ci=0,cauto=true;
+const csel=k=>{ci=k;document.querySelectorAll('.val[data-c]').forEach(b=>b.classList.toggle('act',+b.dataset.c===k))};
+document.querySelectorAll('.val[data-c]').forEach(b=>b.onclick=()=>{cauto=false;csel(+b.dataset.c)});
+setInterval(()=>{
+  const t=slides[cur]&&slides[cur].dataset.t;
+  if(t==='Мета проєкту'&&gauto&&!RM)gsel((gi+1)%4);
+  if(t==='Цінність для учасників процесу'&&cauto&&!RM){document.querySelectorAll('.val').forEach(v=>v.classList.remove('act'));setTimeout(()=>csel((ci+1)%4),60)}
+},3400);
+hooks['Цінність для учасників процесу']=()=>{cauto=true;csel(0)};
+hooks['Мета проєкту']=()=>{gauto=true;gsel(0)};
+/* ways */
+const WAY=[
+ '<div class="wrow" style="--i:0"><span class="tm">День 1</span><span class="pc2">Один прохід процесу</span><span>→</span><span class="zz">Поранення</span><span class="zz">Житло</span><span class="zz">Відселення</span><span class="zz">Щомісячна</span></div>',
+ '<div class="wrow" style="--i:0"><span class="tm">День 1</span><span class="pc2">Процес</span><span>→</span><span class="zz">Відселення</span></div><div class="wrow" style="--i:1"><span class="tm">Згодом</span><span class="pc2">Той самий процес</span><span>→</span><span class="zz">Житло</span><span class="mut sm" style="font-weight:600">коли готові документи</span></div><div class="wrow" style="--i:2"><span class="tm">Згодом</span><span class="pc2">Той самий процес</span><span>→</span><span class="zz">Поранення</span></div>'];
+const way=document.getElementById('way');
+const wsel=k=>{way.innerHTML=WAY[k];document.querySelectorAll('[data-w]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.w===k))};
+document.querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>wsel(+b.dataset.w));
+wsel(0);
+/* dust */
+const cv=document.querySelector('.scene .dust');
+if(cv&&!RM){
+  const cx=cv.getContext('2d');let W=0,H=0;const P=[];
+  const rs=()=>{W=cv.width=cv.clientWidth;H=cv.height=cv.clientHeight};
+  const dro=new ResizeObserver(rs);dro.observe(cv);rs();
+  let sd=7;const rnd=()=>(sd=sd*16807%2147483647)/2147483647;
+  for(let i=0;i<140;i++)P.push({x:rnd(),y:rnd(),r:rnd()*2.2+.4,v:rnd()*.0006+.0002,a:rnd()*.5+.15});
+  const smoke=[0,1,2,3,4].map(i=>({x:.5+i*.12,y:.75,r:.18+rnd()*.12,v:.00015+rnd()*.0002}));
+  /* іскри вогнища: здіймаються від руїн, мерехтять і згасають */
+  const sparkCol=[[255,196,80],[255,140,40],[255,96,30],[235,58,36]];
+  const mkSpark=s=>{s.x=.45+rnd()*.55;s.y=.8+rnd()*.22;s.r=rnd()*2.2+1.3;s.v=rnd()*.0028+.0012;s.w=rnd()*6.28;s.ws=rnd()*.06+.02;s.dx=(rnd()-.35)*.0009;s.life=1;s.dec=rnd()*.006+.003;s.c=sparkCol[Math.floor(rnd()*sparkCol.length)];return s};
+  const sparks=[];for(let i=0;i<120;i++){const s=mkSpark({});s.life=rnd();s.y=.25+rnd()*.75;sparks.push(s)}
+  const fires=[.62,.74,.86,.95].map(x=>({x,ph:rnd()*6.28,sp:rnd()*.04+.03}));
+  const tick=()=>{
+    if(slides[cur]&&slides[cur].contains(cv)){
+      cx.clearRect(0,0,W,H);
+      smoke.forEach(m=>{m.y-=m.v;m.x+=m.v*.4;if(m.y<-.2){m.y=.85;m.x=.45+rnd()*.5}const g=cx.createRadialGradient(m.x*W,m.y*H,0,m.x*W,m.y*H,m.r*W);g.addColorStop(0,'rgba(120,130,150,.16)');g.addColorStop(1,'rgba(120,130,150,0)');cx.fillStyle=g;cx.fillRect(0,0,W,H)});
+      P.forEach(p=>{p.y-=p.v;p.x+=p.v*.5;if(p.y<0){p.y=1;p.x=rnd()}cx.fillStyle='rgba(200,205,215,'+(p.a*.6)+')';cx.beginPath();cx.arc(p.x*W,p.y*H,p.r,0,7);cx.fill()});
+      cx.save();cx.globalCompositeOperation='lighter';
+      fires.forEach(f=>{f.ph+=f.sp;const fa=.22+.1*Math.sin(f.ph)+.05*Math.sin(f.ph*2.7),fx=f.x*W,fy=H*1.02,fr=Math.max(W,H)*.22;const fg=cx.createRadialGradient(fx,fy,0,fx,fy,fr);fg.addColorStop(0,'rgba(255,110,30,'+fa+')');fg.addColorStop(.45,'rgba(220,50,20,'+(fa*.45)+')');fg.addColorStop(1,'rgba(200,40,20,0)');cx.fillStyle=fg;cx.fillRect(fx-fr,fy-fr,fr*2,fr*2)});
+      sparks.forEach(s=>{s.w+=s.ws;s.y-=s.v;s.x+=s.dx+Math.sin(s.w)*.0006;s.life-=s.dec;if(s.life<=0||s.y<0)mkSpark(s);
+        const fl=.65+.35*Math.sin(s.w*3),a=Math.max(0,s.life)*fl,px=s.x*W,py=s.y*H,rr=s.r*(.6+.4*s.life),[r,g,b]=s.c;
+        const gl=cx.createRadialGradient(px,py,0,px,py,rr*5);gl.addColorStop(0,'rgba('+r+','+g+','+b+','+Math.min(1,a*.95)+')');gl.addColorStop(1,'rgba('+r+','+g+','+b+',0)');
+        cx.fillStyle=gl;cx.beginPath();cx.arc(px,py,rr*5,0,7);cx.fill();
+        cx.fillStyle='rgba(255,'+Math.min(255,g+70)+','+Math.min(255,b+60)+','+a+')';cx.beginPath();cx.arc(px,py,rr,0,7);cx.fill()});
+      cx.restore();
+    }
+    requestAnimationFrame(tick);
+  };
+  requestAnimationFrame(tick);
+}
+
+/* slide 7 autoplay */
+let eauto=true,estep=0;
+const ESEQ=[()=>{EV.forEach(x=>es[x.id]=false);wsel(0)},()=>{es.e1=true},()=>{es.e3=true},()=>{es.e4=true},()=>{es.e2=true},()=>{es.e5=true},()=>wsel(1),()=>{},()=>wsel(0),()=>{}];
+const stopE=()=>{eauto=false};
+document.getElementById('ev').addEventListener('click',e=>{if(e.isTrusted)stopE()},true);
+document.querySelectorAll('[data-w]').forEach(b=>b.addEventListener('click',e=>{if(e.isTrusted)stopE()}));
+hooks['Які послуги об\'єднує комплексна заява']=()=>{eauto=true;estep=0;ESEQ[0]();drawEv()};
+setInterval(()=>{
+  if(!eauto||RM||!slides[cur]||slides[cur].dataset.t!=="Які послуги об'єднує комплексна заява")return;
+  estep=(estep+1)%ESEQ.length;ESEQ[estep]();drawEv();
+},1500);
+}
+</script>
+
+</body>
+</html>
